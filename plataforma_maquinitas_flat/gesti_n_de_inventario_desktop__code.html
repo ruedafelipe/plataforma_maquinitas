@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Inventory Management - Maquinitas</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "secondary-dim": "#783d4d",
+              "on-primary-fixed-variant": "#003662",
+              "on-secondary-fixed": "#572332",
+              "primary-fixed-dim": "#5aa1f0",
+              "error": "#b31b25",
+              "on-primary": "#edf3ff",
+              "surface-container-highest": "#cfddff",
+              "on-primary-container": "#002d53",
+              "on-tertiary-fixed": "#453900",
+              "on-secondary-fixed-variant": "#793e4e",
+              "secondary-fixed-dim": "#fcaec0",
+              "inverse-surface": "#000d27",
+              "primary": "#005ea2",
+              "primary-container": "#69afff",
+              "on-secondary-container": "#6e3545",
+              "on-error-container": "#570008",
+              "error-dim": "#9f0519",
+              "on-tertiary-container": "#5b4b00",
+              "error-container": "#fb5151",
+              "surface-container-low": "#edf0ff",
+              "tertiary-fixed": "#ffd709",
+              "surface-dim": "#c2d4ff",
+              "tertiary-container": "#ffd709",
+              "background": "#f5f6ff",
+              "surface-container": "#e0e8ff",
+              "on-surface": "#1b2e51",
+              "inverse-on-surface": "#8b9dc6",
+              "tertiary": "#6c5a00",
+              "tertiary-fixed-dim": "#efc900",
+              "surface-container-high": "#d8e2ff",
+              "on-surface-variant": "#495b80",
+              "surface-container-lowest": "#ffffff",
+              "inverse-primary": "#69afff",
+              "outline": "#65779d",
+              "on-tertiary-fixed-variant": "#665500",
+              "secondary-container": "#ffc1cf",
+              "tertiary-dim": "#5e4e00",
+              "surface-tint": "#005ea2",
+              "surface": "#f5f6ff",
+              "outline-variant": "#9badd7",
+              "surface-bright": "#f5f6ff",
+              "secondary": "#864959",
+              "on-error": "#ffefee",
+              "on-secondary": "#ffeff1",
+              "on-tertiary": "#fff2cd",
+              "surface-variant": "#cfddff",
+              "secondary-fixed": "#ffc1cf",
+              "on-primary-fixed": "#001125",
+              "on-background": "#1b2e51",
+              "primary-fixed": "#69afff",
+              "primary-dim": "#00518e"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .font-headline { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- Desktop Side Navigation Shell -->
+<aside class="fixed left-0 top-0 h-full flex flex-col p-6 gap-2 bg-[#edf0ff] dark:bg-slate-900 h-screen w-64 border-r-0 z-40 hidden md:flex">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 mb-8 px-4">
+<img alt="Maquinitas Logo" class="w-10 h-10 rounded-full object-cover" data-alt="Maquinitas corporate logo icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4YonrZZrEwFGAIWmpSJ61vI3Aneut52mVs6-bT3BWA3_2hYw1Vn1Jqft7CPOodMoBGvAW_dqhIVnInjP7z6KaRxkmnAFDR1VCAefDLRfhc62lSW7Sh51tui8txBzOavNXLhRma984ka2uw9e5NO_0-GzW8zcr1RpEwV_qUxKMg6-fhpnetQgEkhL5XCmbSekH1FZPWdsieaPJEV8_MXBqci7ydmJq89VLRLaNCOVTSBlFi9ZgOYnVoTkqoyVzA3nG8Ztbgp-fJpQ"/>
+<div>
+<h1 class="text-xl font-extrabold text-[#1b2e51] dark:text-white leading-none">Maquinitas</h1>
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold opacity-70">Logistics Portal</p>
+</div>
+</div>
+<!-- Main Nav Tabs -->
+<nav class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-3 text-[#495b80] dark:text-slate-400 p-4 hover:bg-white/40 dark:hover:bg-slate-800/50 rounded-2xl transition-all active:scale-[0.98] duration-150 font-['Plus_Jakarta_Sans'] font-semibold text-sm" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 bg-white dark:bg-slate-800 text-[#005ea2] dark:text-[#69afff] rounded-2xl p-4 shadow-sm active:scale-[0.98] duration-150 font-['Plus_Jakarta_Sans'] font-semibold text-sm" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span>Inventory</span>
+</a>
+<a class="flex items-center gap-3 text-[#495b80] dark:text-slate-400 p-4 hover:bg-white/40 dark:hover:bg-slate-800/50 rounded-2xl transition-all active:scale-[0.98] duration-150 font-['Plus_Jakarta_Sans'] font-semibold text-sm" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span>Routing</span>
+</a>
+<a class="flex items-center gap-3 text-[#495b80] dark:text-slate-400 p-4 hover:bg-white/40 dark:hover:bg-slate-800/50 rounded-2xl transition-all active:scale-[0.98] duration-150 font-['Plus_Jakarta_Sans'] font-semibold text-sm" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span>Machines</span>
+</a>
+<a class="flex items-center gap-3 text-[#495b80] dark:text-slate-400 p-4 hover:bg-white/40 dark:hover:bg-slate-800/50 rounded-2xl transition-all active:scale-[0.98] duration-150 font-['Plus_Jakarta_Sans'] font-semibold text-sm" href="#">
+<span class="material-symbols-outlined">leaderboard</span>
+<span>Analytics</span>
+</a>
+</nav>
+<!-- CTA Button -->
+<div class="mt-4 mb-8">
+<button class="w-full bg-gradient-to-br from-primary to-primary-container text-white rounded-2xl py-4 font-bold shadow-lg shadow-primary/20 active:scale-95 transition-transform flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">add</span>
+                New Route
+            </button>
+</div>
+<!-- Footer Tabs -->
+<div class="border-t border-outline-variant/10 pt-4 flex flex-col gap-1">
+<a class="flex items-center gap-3 text-[#495b80] dark:text-slate-400 p-4 hover:bg-white/40 dark:hover:bg-slate-800/50 rounded-2xl transition-all active:scale-[0.98] duration-150 font-['Plus_Jakarta_Sans'] font-semibold text-sm" href="#">
+<span class="material-symbols-outlined">help</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-3 text-secondary p-4 hover:bg-secondary-container/20 rounded-2xl transition-all active:scale-[0.98] duration-150 font-['Plus_Jakarta_Sans'] font-semibold text-sm" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-64 min-h-screen p-8 lg:p-12">
+<!-- Top App Bar / Header -->
+<header class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-12">
+<div>
+<h2 class="text-4xl font-extrabold text-on-surface tracking-tight font-headline">Inventory Management</h2>
+<p class="text-on-surface-variant mt-2 font-medium">Real-time stock monitoring across all regional warehouses.</p>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-3 bg-surface-container-low text-on-surface rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-3 bg-surface-container-low text-on-surface rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="h-12 w-12 rounded-full overflow-hidden border-2 border-primary-container p-0.5">
+<img alt="Admin Profile" class="w-full h-full object-cover rounded-full" data-alt="Portrait of an administrator" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFWiqll0v4zOyECFBpgZ_dU3tZFRkXWzU-iq2WSHJ0OaZPp1bSGbdQstv0eD90AHeh9bXDslV6zWw1j9J0YhtP9nLuE11_piVtHYHYZK5zTZk-B0DAGbpPPaUHKGD7oBsPXOq3mcBAcbx6pDZ6SFhx628Q5Qgf_qPuG39_N_tN5GeCRYQq_q2Y5_MfOyaJWvorRxvm5EHivJRFcA7vDUqnJRoAwrK7MQBi8db4nyRAElRBaqxsODPJiONjfaaZTZjKCFj9gj97Dmk"/>
+</div>
+</div>
+</header>
+<!-- Analytics Bento Highlights -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm flex items-center justify-between">
+<div>
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1">Total SKU Items</p>
+<h3 class="text-3xl font-extrabold text-primary font-headline">1,284</h3>
+</div>
+<div class="w-12 h-12 bg-primary-container/20 rounded-2xl flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">inventory</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm flex items-center justify-between">
+<div>
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1">Low Stock Alerts</p>
+<h3 class="text-3xl font-extrabold text-tertiary font-headline">12</h3>
+</div>
+<div class="w-12 h-12 bg-tertiary-container/20 rounded-2xl flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">warning</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm flex items-center justify-between">
+<div>
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1">Out of Stock</p>
+<h3 class="text-3xl font-extrabold text-error font-headline">3</h3>
+</div>
+<div class="w-12 h-12 bg-error-container/20 rounded-2xl flex items-center justify-center text-error">
+<span class="material-symbols-outlined">error_outline</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm flex items-center justify-between">
+<div>
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1">Stock Value</p>
+<h3 class="text-3xl font-extrabold text-secondary font-headline">$42.5k</h3>
+</div>
+<div class="w-12 h-12 bg-secondary-container/20 rounded-2xl flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">payments</span>
+</div>
+</div>
+</section>
+<!-- Filter & Action Bar -->
+<div class="bg-surface-container-low p-4 mb-6 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-4">
+<div class="flex flex-wrap items-center gap-3 w-full md:w-auto">
+<div class="relative w-full md:w-64">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-lowest border-none rounded-xl pl-12 py-3 focus:ring-2 focus:ring-primary-container text-sm" placeholder="Search SKU or name..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<select class="bg-surface-container-lowest border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary-container min-w-[140px]">
+<option>All Categories</option>
+<option>Toy</option>
+<option>Token</option>
+<option>Hardware</option>
+</select>
+<select class="bg-surface-container-lowest border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary-container min-w-[140px]">
+<option>All Cities</option>
+<option>Madrid Central</option>
+<option>Barcelona Hub</option>
+<option>Valencia East</option>
+</select>
+</div>
+</div>
+<button class="w-full md:w-auto px-6 py-3 bg-primary text-white font-bold rounded-xl flex items-center justify-center gap-2 hover:bg-primary-dim transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined">add_box</span>
+                Add Inventory
+            </button>
+</div>
+<!-- Inventory Data Table -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant text-[11px] font-bold uppercase tracking-[0.1em]">
+<th class="px-8 py-5">SKU / Item Name</th>
+<th class="px-6 py-5">Category</th>
+<th class="px-6 py-5">Warehouse Location</th>
+<th class="px-6 py-5">Current Stock</th>
+<th class="px-6 py-5">Status</th>
+<th class="px-6 py-5 text-center">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-low">
+<!-- Pelotas Row -->
+<tr class="hover:bg-surface-container/30 transition-colors group">
+<td class="px-8 py-6">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-secondary-container/30 rounded-lg flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">toys</span>
+</div>
+<div>
+<p class="font-bold text-on-surface font-headline">Pelotas (Mixed Toy Balls)</p>
+<p class="text-xs text-on-surface-variant font-medium">SKU-TY-44910</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-6">
+<span class="bg-surface-container-low px-3 py-1.5 rounded-full text-xs font-bold text-on-surface-variant">Toy</span>
+</td>
+<td class="px-6 py-6">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span class="text-sm font-medium">Madrid Central - A12</span>
+</div>
+</td>
+<td class="px-6 py-6">
+<div class="flex flex-col gap-1.5">
+<span class="text-lg font-bold font-headline text-on-surface">4,500</span>
+<div class="w-24 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-primary-container w-[80%] rounded-full"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-6">
+<span class="bg-on-primary-fixed-variant/10 text-on-primary-fixed-variant text-[11px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">In Stock</span>
+</td>
+<td class="px-6 py-6 text-center">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-secondary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Low Stock Row -->
+<tr class="hover:bg-surface-container/30 transition-colors group">
+<td class="px-8 py-6">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-tertiary-container/30 rounded-lg flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">token</span>
+</div>
+<div>
+<p class="font-bold text-on-surface font-headline">Tokens (Platinum Series)</p>
+<p class="text-xs text-on-surface-variant font-medium">SKU-TK-11002</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-6">
+<span class="bg-surface-container-low px-3 py-1.5 rounded-full text-xs font-bold text-on-surface-variant">Token</span>
+</td>
+<td class="px-6 py-6">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span class="text-sm font-medium">Barcelona Hub - B04</span>
+</div>
+</td>
+<td class="px-6 py-6">
+<div class="flex flex-col gap-1.5">
+<span class="text-lg font-bold font-headline text-on-surface">120</span>
+<div class="w-24 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-[15%] rounded-full"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-6">
+<span class="bg-tertiary-container text-on-tertiary-fixed-variant text-[11px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">Low Stock</span>
+</td>
+<td class="px-6 py-6 text-center">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-secondary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Spare Parts Row -->
+<tr class="hover:bg-surface-container/30 transition-colors group">
+<td class="px-8 py-6">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-primary-container/30 rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">build</span>
+</div>
+<div>
+<p class="font-bold text-on-surface font-headline">Spare Parts: Claw Kit V2</p>
+<p class="text-xs text-on-surface-variant font-medium">SKU-HW-9901</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-6">
+<span class="bg-surface-container-low px-3 py-1.5 rounded-full text-xs font-bold text-on-surface-variant">Hardware</span>
+</td>
+<td class="px-6 py-6">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span class="text-sm font-medium">Valencia East - C01</span>
+</div>
+</td>
+<td class="px-6 py-6">
+<div class="flex flex-col gap-1.5">
+<span class="text-lg font-bold font-headline text-on-surface">850</span>
+<div class="w-24 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-primary-container w-[55%] rounded-full"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-6">
+<span class="bg-on-primary-fixed-variant/10 text-on-primary-fixed-variant text-[11px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">In Stock</span>
+</td>
+<td class="px-6 py-6 text-center">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-secondary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Out of Stock Row -->
+<tr class="hover:bg-surface-container/30 transition-colors group">
+<td class="px-8 py-6">
+<div class="flex items-center gap-4 opacity-70">
+<div class="w-12 h-12 bg-error-container/30 rounded-lg flex items-center justify-center text-error">
+<span class="material-symbols-outlined">precision_manufacturing</span>
+</div>
+<div>
+<p class="font-bold text-on-surface font-headline text-error">Spare Parts: Gashapon Wheels</p>
+<p class="text-xs text-on-surface-variant font-medium">SKU-HW-9905</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-6">
+<span class="bg-surface-container-low px-3 py-1.5 rounded-full text-xs font-bold text-on-surface-variant">Hardware</span>
+</td>
+<td class="px-6 py-6">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span class="text-sm font-medium">Madrid Central - A01</span>
+</div>
+</td>
+<td class="px-6 py-6">
+<div class="flex flex-col gap-1.5">
+<span class="text-lg font-bold font-headline text-error">0</span>
+<div class="w-24 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-error w-[0%] rounded-full"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-6">
+<span class="bg-error-container text-on-error-container text-[11px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">Out of Stock</span>
+</td>
+<td class="px-6 py-6 text-center">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-secondary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-8 py-4 bg-surface-container-low/50 flex items-center justify-between">
+<p class="text-sm font-medium text-on-surface-variant">Showing 4 of 1,284 items</p>
+<div class="flex items-center gap-2">
+<button class="p-2 bg-surface-container-lowest rounded-lg text-on-surface-variant hover:bg-white transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-8 h-8 bg-primary text-white rounded-lg text-xs font-bold">1</button>
+<button class="w-8 h-8 bg-surface-container-lowest text-on-surface-variant rounded-lg text-xs font-bold hover:bg-white transition-colors">2</button>
+<button class="w-8 h-8 bg-surface-container-lowest text-on-surface-variant rounded-lg text-xs font-bold hover:bg-white transition-colors">3</button>
+<button class="p-2 bg-surface-container-lowest rounded-lg text-on-surface-variant hover:bg-white transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual FAB (Only for specific global actions) -->
+<!-- Suppressed on detailed inventory management pages as per mandate -->
+</body></html>

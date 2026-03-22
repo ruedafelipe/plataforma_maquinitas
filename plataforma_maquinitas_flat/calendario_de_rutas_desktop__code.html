@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Maquinitas - Calendario de Rutas</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-primary-fixed": "#001125",
+              "inverse-primary": "#69afff",
+              "inverse-on-surface": "#8b9dc6",
+              "primary-container": "#69afff",
+              "on-tertiary-fixed-variant": "#665500",
+              "surface-dim": "#c2d4ff",
+              "surface": "#f5f6ff",
+              "on-primary-fixed-variant": "#003662",
+              "secondary-fixed": "#ffc1cf",
+              "primary-fixed": "#69afff",
+              "on-primary-container": "#002d53",
+              "tertiary-fixed": "#ffd709",
+              "on-error-container": "#570008",
+              "secondary-container": "#ffc1cf",
+              "outline": "#65779d",
+              "on-tertiary": "#fff2cd",
+              "primary": "#005ea2",
+              "secondary-fixed-dim": "#fcaec0",
+              "surface-container": "#e0e8ff",
+              "on-tertiary-container": "#5b4b00",
+              "on-secondary-container": "#6e3545",
+              "on-surface-variant": "#495b80",
+              "tertiary-dim": "#5e4e00",
+              "error": "#b31b25",
+              "primary-dim": "#00518e",
+              "on-secondary-fixed": "#572332",
+              "surface-container-low": "#edf0ff",
+              "background": "#f5f6ff",
+              "surface-tint": "#005ea2",
+              "on-tertiary-fixed": "#453900",
+              "surface-variant": "#cfddff",
+              "tertiary-fixed-dim": "#efc900",
+              "surface-bright": "#f5f6ff",
+              "error-container": "#fb5151",
+              "inverse-surface": "#000d27",
+              "tertiary-container": "#ffd709",
+              "tertiary": "#6c5a00",
+              "on-secondary": "#ffeff1",
+              "primary-fixed-dim": "#5aa1f0",
+              "secondary-dim": "#783d4d",
+              "surface-container-lowest": "#ffffff",
+              "on-surface": "#1b2e51",
+              "secondary": "#864959",
+              "on-primary": "#edf3ff",
+              "error-dim": "#9f0519",
+              "surface-container-high": "#d8e2ff",
+              "outline-variant": "#9badd7",
+              "on-secondary-fixed-variant": "#793e4e",
+              "on-error": "#ffefee",
+              "surface-container-highest": "#cfddff",
+              "on-background": "#1b2e51"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #9badd7;
+        border-radius: 10px;
+      }
+    </style>
+</head>
+<body class="bg-background font-body text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-[#f5f6ff]/80 dark:bg-[#1b2e51]/80 backdrop-blur-xl shadow-[0_16px_32px_-12px_rgba(27,46,81,0.06)] flex justify-between items-center px-6 py-4">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-2">
+<img alt="Maquinitas Logo" class="h-8 w-auto" data-alt="Maquinitas brand logo colorful" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGTpZEE50Z5JDg0a9dk0021CHhzdNTpxgMghF80i3vlQolSb6s1lqe9sOgN4Sx-KZkKeWc6z9QuHkyu3PsX8KFn4ky80N9ZqT4TSlTEIEjs4CJqi9UdttxuVphLWQXQJPrRYsdNG_5DxwinkrTrh9dvp8vYjWS36MEnYkNgxa86wliY4ktn1zTIsFnvDKUGK0Oo8xa-pCZuxpa1CwNbOvzCCJ-4ruPoqlAqJf_hQauj1u1bx80MRuxFNlAalqQX03GHPH_C_AFbNs"/>
+<span class="text-2xl font-black text-[#005ea2] dark:text-[#69afff] tracking-tighter">Maquinitas</span>
+</div>
+<div class="hidden md:flex gap-6 items-center">
+<a class="text-[#005ea2] dark:text-[#69afff] border-b-2 border-[#005ea2] font-['Plus_Jakarta_Sans'] font-bold text-lg tracking-tight px-1" href="#">Operaciones</a>
+<a class="text-[#495b80] dark:text-slate-400 font-medium font-['Plus_Jakarta_Sans'] text-lg hover:bg-[#edf0ff] dark:hover:bg-slate-800 transition-colors duration-200 px-3 py-1 rounded-lg" href="#">Flota</a>
+<a class="text-[#495b80] dark:text-slate-400 font-medium font-['Plus_Jakarta_Sans'] text-lg hover:bg-[#edf0ff] dark:hover:bg-slate-800 transition-colors duration-200 px-3 py-1 rounded-lg" href="#">Finanzas</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-[#495b80] hover:bg-[#edf0ff] rounded-full transition-all active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-[#495b80] hover:bg-[#edf0ff] rounded-full transition-all active:scale-95">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="flex items-center gap-3 pl-4 border-l border-surface-container">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-bold text-on-surface">Admin Global</p>
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Control Central</p>
+</div>
+<img alt="Profile" class="w-10 h-10 rounded-full object-cover border-2 border-primary-container" data-alt="Operator profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCengNYP0y8Iaz3ugffcUR2a2hNOHaFNd3bwiO9T1R_z8BaLruCoiph0FrjhOL-lB-DYVBEXa0EccMR68BRmnvoQYyaSJp4D3o1ggUukP3hKH1kWid5yrszdsNoXJgxPwcoY-sZKsqftoN89-OXduWMcMoNE73wrUuZtkSufa5m-lFBJeFK5QVEOHGZWteKojXdBK8DX9gfIIDt-THKRMpmFNQnDLCkx64KxASBDeo-q10MB10k1AU7jOj5ZavQX4cnSZ0IjXS0HJc"/>
+</div>
+</div>
+</nav>
+<!-- Side Navigation Bar -->
+<aside class="hidden lg:flex flex-col py-8 fixed left-0 top-0 h-full z-40 bg-[#edf0ff] dark:bg-[#1b2e51] w-64 pt-24">
+<div class="px-6 mb-8">
+<h2 class="text-xl font-bold text-[#1b2e51] dark:text-white font-headline">Operaciones</h2>
+<p class="text-xs text-on-surface-variant font-medium">Maquinitas Fleet</p>
+</div>
+<nav class="space-y-2 px-4">
+<a class="flex items-center gap-3 px-4 py-3 bg-[#ffffff] dark:bg-[#69afff]/20 text-[#005ea2] dark:text-[#69afff] rounded-2xl shadow-sm font-['Inter'] text-sm font-semibold transition-all active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+        Rutas
+      </a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#495b80] dark:text-slate-400 hover:text-[#005ea2] hover:bg-white/50 dark:hover:bg-white/10 rounded-2xl transition-all font-['Inter'] text-sm font-semibold" href="#">
+<span class="material-symbols-outlined">route</span>
+        Historial
+      </a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#495b80] dark:text-slate-400 hover:text-[#005ea2] hover:bg-white/50 dark:hover:bg-white/10 rounded-2xl transition-all font-['Inter'] text-sm font-semibold" href="#">
+<span class="material-symbols-outlined">analytics</span>
+        Producción
+      </a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#495b80] dark:text-slate-400 hover:text-[#005ea2] hover:bg-white/50 dark:hover:bg-white/10 rounded-2xl transition-all font-['Inter'] text-sm font-semibold" href="#">
+<span class="material-symbols-outlined">database</span>
+        Tokens
+      </a>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="lg:pl-64 pt-24 pb-20 min-h-screen">
+<div class="max-w-[1400px] mx-auto px-6 md:px-10">
+<!-- Header Section -->
+<header class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+<div>
+<h1 class="text-4xl font-black font-headline text-on-surface tracking-tight mb-2">Calendario de Rutas</h1>
+<p class="text-on-surface-variant max-w-xl font-medium">Gestiona y supervisa el despliegue diario de abastecedores en las zonas operativas.</p>
+</div>
+<div class="flex gap-3">
+<button class="bg-surface-container-low text-primary px-6 py-3 rounded-full font-bold flex items-center gap-2 hover:bg-surface-container transition-colors active:scale-95">
+<span class="material-symbols-outlined">file_download</span>
+            Exportar
+          </button>
+<button class="bg-gradient-to-br from-primary to-primary-container text-white px-8 py-3 rounded-full font-bold flex items-center gap-2 shadow-lg shadow-primary/20 hover:shadow-xl transition-all active:scale-95">
+<span class="material-symbols-outlined">add</span>
+            Nueva Ruta
+          </button>
+</div>
+</header>
+<!-- Filters Bento -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+<div class="md:col-span-2 bg-surface-container-low p-6 rounded-xl flex items-center gap-6">
+<div class="flex-1">
+<label class="block text-[10px] uppercase tracking-widest font-bold text-on-surface-variant mb-2">Filtrar por Zona</label>
+<div class="flex gap-2">
+<span class="bg-surface-container-lowest px-4 py-2 rounded-full text-xs font-bold text-primary border border-primary/10 cursor-pointer hover:bg-primary hover:text-white transition-colors">Todas</span>
+<span class="bg-surface-container-lowest px-4 py-2 rounded-full text-xs font-bold text-on-surface-variant border border-outline-variant/20 cursor-pointer hover:bg-surface-container-high transition-colors">Norte</span>
+<span class="bg-surface-container-lowest px-4 py-2 rounded-full text-xs font-bold text-on-surface-variant border border-outline-variant/20 cursor-pointer hover:bg-surface-container-high transition-colors">Centro</span>
+<span class="bg-surface-container-lowest px-4 py-2 rounded-full text-xs font-bold text-on-surface-variant border border-outline-variant/20 cursor-pointer hover:bg-surface-container-high transition-colors">Sur</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl">
+<label class="block text-[10px] uppercase tracking-widest font-bold text-on-surface-variant mb-2">Estado</label>
+<select class="w-full bg-surface-container-lowest border-none rounded-lg text-sm font-semibold focus:ring-2 focus:ring-primary-container py-2 px-4">
+<option>Todos los estados</option>
+<option>En Curso</option>
+<option>Pendiente</option>
+<option>Completado</option>
+</select>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl flex flex-col justify-center">
+<div class="flex items-center justify-between text-on-surface-variant mb-2">
+<span class="text-[10px] uppercase tracking-widest font-bold">Semana Actual</span>
+<span class="text-xs font-bold">75%</span>
+</div>
+<div class="w-full h-3 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-inverse-primary rounded-full w-3/4"></div>
+</div>
+</div>
+</section>
+<!-- Calendar/Timeline View -->
+<section class="bg-surface-container-lowest rounded-xl shadow-[0_16px_32px_rgba(27,46,81,0.04)] overflow-hidden">
+<!-- Calendar Header -->
+<div class="p-6 border-b border-surface-container flex flex-col sm:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<h3 class="text-xl font-bold font-headline">Octubre 14 - 20, 2024</h3>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+<div class="bg-surface-container-low p-1 rounded-full flex">
+<button class="px-6 py-2 rounded-full text-sm font-bold bg-surface-container-lowest text-primary shadow-sm">Timeline</button>
+<button class="px-6 py-2 rounded-full text-sm font-bold text-on-surface-variant hover:text-on-surface">Calendario</button>
+</div>
+</div>
+<!-- Timeline Grid -->
+<div class="overflow-x-auto custom-scrollbar">
+<div class="min-w-[1000px]">
+<!-- Days Legend -->
+<div class="grid grid-cols-8 border-b border-surface-container">
+<div class="p-4 border-r border-surface-container bg-surface-container-low/30">
+<span class="text-[10px] uppercase tracking-widest font-black text-on-surface-variant">Abastecedor</span>
+</div>
+<div class="p-4 text-center">
+<span class="block text-[10px] uppercase tracking-widest font-bold text-on-surface-variant">Lun</span>
+<span class="text-lg font-black font-headline">14</span>
+</div>
+<div class="p-4 text-center bg-primary-container/10">
+<span class="block text-[10px] uppercase tracking-widest font-bold text-primary">Mar</span>
+<span class="text-lg font-black font-headline text-primary">15</span>
+</div>
+<div class="p-4 text-center">
+<span class="block text-[10px] uppercase tracking-widest font-bold text-on-surface-variant">Mie</span>
+<span class="text-lg font-black font-headline">16</span>
+</div>
+<div class="p-4 text-center">
+<span class="block text-[10px] uppercase tracking-widest font-bold text-on-surface-variant">Jue</span>
+<span class="text-lg font-black font-headline">17</span>
+</div>
+<div class="p-4 text-center">
+<span class="block text-[10px] uppercase tracking-widest font-bold text-on-surface-variant">Vie</span>
+<span class="text-lg font-black font-headline">18</span>
+</div>
+<div class="p-4 text-center text-on-surface-variant/40">
+<span class="block text-[10px] uppercase tracking-widest font-bold">Sab</span>
+<span class="text-lg font-black font-headline">19</span>
+</div>
+<div class="p-4 text-center text-on-surface-variant/40">
+<span class="block text-[10px] uppercase tracking-widest font-bold">Dom</span>
+<span class="text-lg font-black font-headline">20</span>
+</div>
+</div>
+<!-- Timeline Rows -->
+<!-- Row 1 -->
+<div class="grid grid-cols-8 border-b border-surface-container group hover:bg-surface-container-low/20 transition-colors">
+<div class="p-4 border-r border-surface-container flex items-center gap-3">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="Staff member 1" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSPqkX8HoYAUtj-OFCwFaYfF8wLXNinqrbf0hjOPFxavwZiIMzxMiotPAF9_XubExcznwNQQHxoY5zovd_3XwM2DF2DUWzUTnG8Zw0G-p2HXMKcw8RCmYextFrTAln7uW0yz4GZyl7XZ6G610V4d25-kUeLZ-F85Ds9u4fibURTTfa9t0lUP8Qk4ik0LKeCIAlR4V5oyGMG6FY0YG7FRwM-XHR7mPcdyHFKESISv-7xLKk6AIk6Bux-smDfwGzpPCmrU9kF3Vb1fs"/>
+<div>
+<p class="text-sm font-bold leading-tight">Carlos Ruiz</p>
+<p class="text-[9px] font-bold text-on-surface-variant uppercase tracking-tighter">Zona Norte</p>
+</div>
+</div>
+<div class="p-2 relative">
+<div class="bg-primary-container/20 text-on-primary-container p-2 rounded-xl border border-primary-container/30 cursor-pointer hover:scale-105 transition-transform">
+<p class="text-[10px] font-black leading-none mb-1">RT-042</p>
+<p class="text-[9px] font-medium leading-tight">Centro Comercial Norte</p>
+<div class="mt-2 flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span class="text-[8px] font-bold uppercase">En Proceso</span>
+</div>
+</div>
+</div>
+<div class="p-2 bg-primary-container/5 relative">
+<div class="bg-white p-2 rounded-xl border border-surface-container shadow-sm cursor-pointer hover:scale-105 transition-transform">
+<p class="text-[10px] font-black leading-none mb-1">RT-051</p>
+<p class="text-[9px] font-medium leading-tight">Parque Central</p>
+</div>
+</div>
+<div class="p-2"></div>
+<div class="p-2 relative">
+<div class="bg-secondary-container/30 text-on-secondary-container p-2 rounded-xl border border-secondary-container/40 cursor-pointer hover:scale-105 transition-transform">
+<p class="text-[10px] font-black leading-none mb-1">RT-099</p>
+<p class="text-[9px] font-medium leading-tight">Estación Bus</p>
+<div class="mt-2 flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="text-[8px] font-bold uppercase">Finalizado</span>
+</div>
+</div>
+</div>
+<div class="p-2"></div>
+<div class="p-2"></div>
+<div class="p-2"></div>
+</div>
+<!-- Row 2 -->
+<div class="grid grid-cols-8 border-b border-surface-container group hover:bg-surface-container-low/20 transition-colors">
+<div class="p-4 border-r border-surface-container flex items-center gap-3">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="Staff member 2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBONSV7VJcvVegi2X6W_IU7klNXYTKIhXsCGqjSd9yN7ysN34mWwSKvb57Yzi0l1AsI05zJAMp5cTF4k3mNvmPJ8F82u12dpoyx5UAhObvWvnObuggJ5JEe0hGl7tJKzLmKNGhco4-cRW61Ha5557WLA-pANmWbUGw9yRS09ulcRCMlNfeyq67qCuBrJGtZVKNBg7sO-FbOW5ezg2GDwE-uHr--7AP0xSdwd12_3K_nRPceeo4bmcnPDgawHjMBGYtQpyx0TMuIPa0"/>
+<div>
+<p class="text-sm font-bold leading-tight">Ana Belén</p>
+<p class="text-[9px] font-bold text-on-surface-variant uppercase tracking-tighter">Zona Sur</p>
+</div>
+</div>
+<div class="p-2"></div>
+<div class="p-2 bg-primary-container/5 relative">
+<div class="bg-tertiary-container/30 text-on-tertiary-container p-2 rounded-xl border border-tertiary-container/40 cursor-pointer hover:scale-105 transition-transform">
+<p class="text-[10px] font-black leading-none mb-1">RT-088</p>
+<p class="text-[9px] font-medium leading-tight">Sede Corporativa</p>
+<div class="mt-2 flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span class="text-[8px] font-bold uppercase">Pendiente</span>
+</div>
+</div>
+</div>
+<div class="p-2 relative">
+<div class="bg-white p-2 rounded-xl border border-surface-container shadow-sm cursor-pointer hover:scale-105 transition-transform">
+<p class="text-[10px] font-black leading-none mb-1">RT-102</p>
+<p class="text-[9px] font-medium leading-tight">Metro Plaza</p>
+</div>
+</div>
+<div class="p-2"></div>
+<div class="p-2 relative">
+<div class="bg-primary-container/20 text-on-primary-container p-2 rounded-xl border border-primary-container/30 cursor-pointer hover:scale-105 transition-transform">
+<p class="text-[10px] font-black leading-none mb-1">RT-115</p>
+<p class="text-[9px] font-medium leading-tight">Campus Univ.</p>
+</div>
+</div>
+<div class="p-2"></div>
+<div class="p-2"></div>
+</div>
+<!-- Row 3 -->
+<div class="grid grid-cols-8 border-b border-surface-container group hover:bg-surface-container-low/20 transition-colors">
+<div class="p-4 border-r border-surface-container flex items-center gap-3">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="Staff member 3" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxbV76xlmL_ru-zIPdQ0vUQoOOgXjAEtnipJZ60uwpOJ3kUInZ8Bt6AwtZHE4DX2M9X4GkFxGLR9CgtLpMLM7XolsXJlnKwq97ubaZ61myw0XWjK874_rFwhL7eFasarUXNTpMQwi9Gd4Qhq_vtxpmguMf1hKsOps87O9-4LFS77Kg5-NQM0c_D_hBo96rvWbTdYFTqlpAUsiVo7ZB3_TFbp9Ic-1XsdFXLqsH8RViNBAuDJ1Q9prIWI5afnz_eSmFWuWrarwafSg"/>
+<div>
+<p class="text-sm font-bold leading-tight">Laura Mendez</p>
+<p class="text-[9px] font-bold text-on-surface-variant uppercase tracking-tighter">Zona Centro</p>
+</div>
+</div>
+<div class="p-2 relative">
+<div class="bg-white p-2 rounded-xl border border-surface-container shadow-sm cursor-pointer hover:scale-105 transition-transform">
+<p class="text-[10px] font-black leading-none mb-1">RT-067</p>
+<p class="text-[9px] font-medium leading-tight">Torre Titanium</p>
+</div>
+</div>
+<div class="p-2 bg-primary-container/5"></div>
+<div class="p-2 relative">
+<div class="bg-secondary-container/30 text-on-secondary-container p-2 rounded-xl border border-secondary-container/40 cursor-pointer hover:scale-105 transition-transform">
+<p class="text-[10px] font-black leading-none mb-1">RT-074</p>
+<p class="text-[9px] font-medium leading-tight">Hospital Gral.</p>
+</div>
+</div>
+<div class="p-2 relative">
+<div class="bg-white p-2 rounded-xl border border-surface-container shadow-sm cursor-pointer hover:scale-105 transition-transform">
+<p class="text-[10px] font-black leading-none mb-1">RT-082</p>
+<p class="text-[9px] font-medium leading-tight">Plaza Armas</p>
+</div>
+</div>
+<div class="p-2"></div>
+<div class="p-2"></div>
+<div class="p-2"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Stats Cards -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+<div class="bg-white p-8 rounded-xl flex items-center gap-6 shadow-sm border border-surface-container-low">
+<div class="w-14 h-14 rounded-2xl bg-primary-container/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl">local_shipping</span>
+</div>
+<div>
+<p class="text-3xl font-black font-headline text-on-surface">24</p>
+<p class="text-sm font-bold text-on-surface-variant uppercase tracking-widest">Rutas Hoy</p>
+</div>
+</div>
+<div class="bg-white p-8 rounded-xl flex items-center gap-6 shadow-sm border border-surface-container-low">
+<div class="w-14 h-14 rounded-2xl bg-tertiary-container/10 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-3xl">pending_actions</span>
+</div>
+<div>
+<p class="text-3xl font-black font-headline text-on-surface">06</p>
+<p class="text-sm font-bold text-on-surface-variant uppercase tracking-widest">Pendientes</p>
+</div>
+</div>
+<div class="bg-white p-8 rounded-xl flex items-center gap-6 shadow-sm border border-surface-container-low">
+<div class="w-14 h-14 rounded-2xl bg-secondary-container/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-3xl">check_circle</span>
+</div>
+<div>
+<p class="text-3xl font-black font-headline text-on-surface">18</p>
+<p class="text-sm font-bold text-on-surface-variant uppercase tracking-widest">Completadas</p>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Mobile Navigation Bar -->
+<nav class="lg:hidden fixed bottom-0 left-0 w-full bg-white/90 dark:bg-[#1b2e51]/95 backdrop-blur-lg flex justify-around items-center px-4 pt-3 pb-8 z-50 rounded-t-[3rem] shadow-[0_-8px_32px_rgba(27,46,81,0.08)]">
+<div class="flex flex-col items-center justify-center bg-[#69afff]/20 text-[#005ea2] dark:text-[#69afff] rounded-full px-6 py-2 transition-all active:scale-90">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-['Inter'] text-[10px] font-bold uppercase tracking-widest">Rutas</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#495b80] dark:text-slate-400 active:bg-[#edf0ff] transition-all active:scale-90">
+<span class="material-symbols-outlined">history</span>
+<span class="font-['Inter'] text-[10px] font-bold uppercase tracking-widest">Historial</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#495b80] dark:text-slate-400 active:bg-[#edf0ff] transition-all active:scale-90">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="font-['Inter'] text-[10px] font-bold uppercase tracking-widest">Reportes</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#495b80] dark:text-slate-400 active:bg-[#edf0ff] transition-all active:scale-90">
+<span class="material-symbols-outlined">generating_tokens</span>
+<span class="font-['Inter'] text-[10px] font-bold uppercase tracking-widest">Tokens</span>
+</div>
+</nav>
+</body></html>

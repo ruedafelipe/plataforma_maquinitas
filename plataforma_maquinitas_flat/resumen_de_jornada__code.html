@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-dim": "#c2d4ff",
+              "primary": "#005ea2",
+              "on-surface-variant": "#495b80",
+              "background": "#f5f6ff",
+              "surface-container-highest": "#cfddff",
+              "secondary-fixed-dim": "#fcaec0",
+              "outline-variant": "#9badd7",
+              "inverse-primary": "#69afff",
+              "on-background": "#1b2e51",
+              "on-primary": "#edf3ff",
+              "on-error-container": "#570008",
+              "secondary-fixed": "#ffc1cf",
+              "primary-dim": "#00518e",
+              "tertiary-dim": "#5e4e00",
+              "surface-container-lowest": "#ffffff",
+              "inverse-on-surface": "#8b9dc6",
+              "surface-bright": "#f5f6ff",
+              "outline": "#65779d",
+              "tertiary-fixed-dim": "#efc900",
+              "surface-container-high": "#d8e2ff",
+              "tertiary-fixed": "#ffd709",
+              "surface-variant": "#cfddff",
+              "on-secondary": "#ffeff1",
+              "secondary-dim": "#783d4d",
+              "on-primary-container": "#002d53",
+              "surface-tint": "#005ea2",
+              "error-container": "#fb5151",
+              "on-tertiary-fixed-variant": "#665500",
+              "on-secondary-fixed": "#572332",
+              "on-error": "#ffefee",
+              "surface-container-low": "#edf0ff",
+              "error-dim": "#9f0519",
+              "surface": "#f5f6ff",
+              "secondary": "#864959",
+              "on-tertiary": "#fff2cd",
+              "secondary-container": "#ffc1cf",
+              "tertiary": "#6c5a00",
+              "on-primary-fixed": "#001125",
+              "on-tertiary-fixed": "#453900",
+              "surface-container": "#e0e8ff",
+              "primary-fixed": "#69afff",
+              "tertiary-container": "#ffd709",
+              "primary-fixed-dim": "#5aa1f0",
+              "inverse-surface": "#000d27",
+              "on-tertiary-container": "#5b4b00",
+              "on-surface": "#1b2e51",
+              "on-secondary-container": "#6e3545",
+              "on-secondary-fixed-variant": "#793e4e",
+              "primary-container": "#69afff",
+              "error": "#b31b25",
+              "on-primary-fixed-variant": "#003662"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-effect {
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body min-h-screen pb-32 overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="bg-[#f5f6ff] dark:bg-slate-950 flex justify-between items-center w-full px-6 py-4 sticky top-0 z-50">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest overflow-hidden border-2 border-primary-container">
+<img alt="Operator Profile Photo" data-alt="Close up portrait of a friendly professional courier" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBFlCm9V8QFD5l2xY_JB4VcF5PBqnotWCg0DXoNYUzas5B-bc2Y2XvO4oa25mXcKs1UG57fTmF_gibBNioYQPQtmeA_5oknoVAJiARxJj1eeYjoXak38AKLMsxfwz2wyJpkNbBpW_X18ww7G8-4RV8EIPhFgA3rggflXIhCWzou4YbFAsfzFjn9t0uovrNnSioCgpo6oIrGg5hqzygZYf2nv72WDoJpsP_5s8JzkUFj5YrsWblrQ6212bH6mS2rv8ziqdzgvOtVFg"/>
+</div>
+<span class="font-headline font-bold text-lg tracking-tight text-primary dark:text-[#69afff]">Operator Dashboard</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-[#005ea2] dark:text-[#69afff] hover:bg-[#edf0ff] dark:hover:bg-slate-800 transition-colors p-2 rounded-full active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined">military_tech</span>
+</button>
+</div>
+</header>
+<main class="px-6 pt-8 max-w-4xl mx-auto space-y-8">
+<!-- Hero Section: End of Shift -->
+<section class="relative overflow-hidden rounded-xl bg-gradient-to-br from-primary to-primary-container p-8 text-on-primary shadow-xl">
+<div class="relative z-10 flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="text-center md:text-left">
+<h1 class="font-headline font-extrabold text-4xl mb-2 tracking-tight">¡Jornada Terminada!</h1>
+<p class="text-primary-fixed-dim font-medium text-lg opacity-90">Excelente trabajo hoy, Alex.</p>
+<div class="mt-6 inline-flex items-center gap-2 bg-white/20 glass-effect px-4 py-2 rounded-full text-sm font-semibold border border-white/10">
+<span class="material-symbols-outlined text-tertiary-fixed" style="font-variation-settings: 'FILL' 1;">stars</span>
+                        Has superado tu récord semanal
+                    </div>
+</div>
+<!-- Level-Up Placeholder -->
+<div class="relative flex items-center justify-center">
+<div class="w-32 h-32 rounded-full border-4 border-secondary-fixed/30 flex items-center justify-center bg-white/10 glass-effect">
+<div class="text-center">
+<span class="block text-3xl font-black font-headline text-secondary-fixed">24</span>
+<span class="text-[10px] uppercase tracking-widest font-bold">Nivel</span>
+</div>
+</div>
+<div class="absolute -top-2 -right-2 bg-secondary-container text-on-secondary-container rounded-full p-2 shadow-lg scale-110">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">keyboard_double_arrow_up</span>
+</div>
+</div>
+</div>
+<!-- Abstract background graphic -->
+<div class="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 bg-secondary-fixed/20 rounded-full blur-3xl"></div>
+</section>
+<!-- Stats Grid: Bento Style -->
+<section class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="bg-surface-container-lowest p-6 rounded-lg flex flex-col items-center justify-center text-center space-y-2 group active:scale-[0.98] transition-all duration-300">
+<span class="material-symbols-outlined text-primary text-3xl mb-1">precision_manufacturing</span>
+<span class="text-2xl font-black font-headline text-on-background">12</span>
+<span class="text-on-surface-variant text-xs font-semibold uppercase tracking-wider">Máquinas</span>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-lg flex flex-col items-center justify-center text-center space-y-2 group active:scale-[0.98] transition-all duration-300">
+<span class="material-symbols-outlined text-tertiary text-3xl mb-1" style="font-variation-settings: 'FILL' 1;">toll</span>
+<span class="text-2xl font-black font-headline text-on-background">1,700</span>
+<span class="text-on-surface-variant text-xs font-semibold uppercase tracking-wider">Tokens</span>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-lg flex flex-col items-center justify-center text-center space-y-2 group active:scale-[0.98] transition-all duration-300">
+<span class="material-symbols-outlined text-secondary text-3xl mb-1">distance</span>
+<span class="text-2xl font-black font-headline text-on-background">4</span>
+<span class="text-on-surface-variant text-xs font-semibold uppercase tracking-wider">Ubicaciones</span>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-lg flex flex-col items-center justify-center text-center space-y-2 group active:scale-[0.98] transition-all duration-300">
+<span class="material-symbols-outlined text-primary-container text-3xl mb-1">schedule</span>
+<span class="text-2xl font-black font-headline text-on-background">07:42</span>
+<span class="text-on-surface-variant text-xs font-semibold uppercase tracking-wider">Duración</span>
+</div>
+</section>
+<!-- Route Summary List -->
+<section class="space-y-4">
+<h3 class="font-headline font-bold text-xl text-on-background flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">route</span>
+                Resumen de Ruta
+            </h3>
+<div class="bg-surface-container-low rounded-lg p-2 space-y-3">
+<!-- Location Item 1 -->
+<div class="bg-surface-container-lowest p-4 rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-primary-container/20 rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">apartment</span>
+</div>
+<div>
+<p class="font-bold text-on-background">Arcade Zone Central</p>
+<p class="text-xs text-on-surface-variant">4 Máquinas atendidas</p>
+</div>
+</div>
+<span class="bg-secondary-container text-on-secondary-container text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-tighter">Completado</span>
+</div>
+<!-- Location Item 2 -->
+<div class="bg-surface-container-lowest p-4 rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-primary-container/20 rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">shopping_bag</span>
+</div>
+<div>
+<p class="font-bold text-on-background">Mall Plaza Norte</p>
+<p class="text-xs text-on-surface-variant">6 Máquinas atendidas</p>
+</div>
+</div>
+<span class="bg-secondary-container text-on-secondary-container text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-tighter">Completado</span>
+</div>
+<!-- Location Item 3 -->
+<div class="bg-surface-container-lowest p-4 rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-primary-container/20 rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">sports_esports</span>
+</div>
+<div>
+<p class="font-bold text-on-background">Game Center Terminal</p>
+<p class="text-xs text-on-surface-variant">2 Máquinas atendidas</p>
+</div>
+</div>
+<span class="bg-secondary-container text-on-secondary-container text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-tighter">Completado</span>
+</div>
+</div>
+</section>
+<!-- Final Action -->
+<div class="pt-4 pb-8">
+<button class="w-full bg-gradient-to-r from-primary to-[#864959] text-white py-5 rounded-full font-headline font-bold text-xl shadow-lg active:scale-95 transition-all duration-200 flex items-center justify-center gap-3">
+<span class="material-symbols-outlined">logout</span>
+                Cerrar Turno
+            </button>
+<p class="text-center text-on-surface-variant text-sm mt-4 font-medium">Sincronización completa con el centro de logística.</p>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-[0_-16px_32px_rgba(27,46,81,0.06)] rounded-t-[3rem] border-t border-[#9badd7]/15">
+<a class="flex flex-col items-center justify-center text-[#495b80] dark:text-slate-400 px-4 py-2 hover:opacity-80 active:scale-[0.98] transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+<span class="font-['Inter'] font-semibold text-[10px] uppercase tracking-wider mt-1">Tasks</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#495b80] dark:text-slate-400 px-4 py-2 hover:opacity-80 active:scale-[0.98] transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="leaderboard">leaderboard</span>
+<span class="font-['Inter'] font-semibold text-[10px] uppercase tracking-wider mt-1">Rank</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-gradient-to-br from-[#005ea2] to-[#69afff] text-white rounded-full px-5 py-2 scale-110 active:scale-[0.98] transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="workspace_premium" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+<span class="font-['Inter'] font-semibold text-[10px] uppercase tracking-wider mt-1">Badges</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#495b80] dark:text-slate-400 px-4 py-2 hover:opacity-80 active:scale-[0.98] transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-['Inter'] font-semibold text-[10px] uppercase tracking-wider mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

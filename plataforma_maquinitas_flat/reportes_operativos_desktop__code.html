@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VendingOps - Operational Analysis</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary-container": "#69afff",
+                        "primary-fixed-dim": "#5aa1f0",
+                        "tertiary-fixed-dim": "#efc900",
+                        "on-surface": "#1b2e51",
+                        "on-tertiary-fixed": "#453900",
+                        "on-tertiary": "#fff2cd",
+                        "secondary-dim": "#783d4d",
+                        "on-secondary": "#ffeff1",
+                        "on-error-container": "#570008",
+                        "on-tertiary-container": "#5b4b00",
+                        "tertiary-dim": "#5e4e00",
+                        "tertiary-fixed": "#ffd709",
+                        "inverse-primary": "#69afff",
+                        "error-dim": "#9f0519",
+                        "on-secondary-container": "#6e3545",
+                        "inverse-surface": "#000d27",
+                        "surface-container-high": "#d8e2ff",
+                        "outline": "#65779d",
+                        "on-tertiary-fixed-variant": "#665500",
+                        "secondary-fixed-dim": "#fcaec0",
+                        "surface-dim": "#c2d4ff",
+                        "primary": "#005ea2",
+                        "primary-dim": "#00518e",
+                        "surface-container": "#e0e8ff",
+                        "inverse-on-surface": "#8b9dc6",
+                        "secondary": "#864959",
+                        "on-primary-container": "#002d53",
+                        "on-primary": "#edf3ff",
+                        "on-primary-fixed-variant": "#003662",
+                        "on-background": "#1b2e51",
+                        "tertiary-container": "#ffd709",
+                        "tertiary": "#6c5a00",
+                        "primary-fixed": "#69afff",
+                        "on-surface-variant": "#495b80",
+                        "on-error": "#ffefee",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#fb5151",
+                        "background": "#f5f6ff",
+                        "surface-tint": "#005ea2",
+                        "on-primary-fixed": "#001125",
+                        "on-secondary-fixed": "#572332",
+                        "surface-variant": "#cfddff",
+                        "secondary-container": "#ffc1cf",
+                        "error": "#b31b25",
+                        "surface-container-highest": "#cfddff",
+                        "outline-variant": "#9badd7",
+                        "secondary-fixed": "#ffc1cf",
+                        "surface-bright": "#f5f6ff",
+                        "on-secondary-fixed-variant": "#793e4e",
+                        "surface": "#f5f6ff",
+                        "surface-container-low": "#edf0ff"
+                    },
+                    fontFamily: {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-headline { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full flex flex-col py-6 h-screen w-64 bg-slate-50 dark:bg-slate-950 font-plus-jakarta text-sm font-bold z-50">
+<div class="px-6 mb-8 flex items-center gap-3">
+<img alt="VendingOps Logo" class="w-10 h-10 rounded-lg" data-alt="VendingOps company logo with colorful capsule shapes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCU709d6c29e6fsuHL712QgxL4H6PWhl2VMdBZTS680ME3fN77pMHE4DRIlRbpb-XQpvS-SOP0yAbyEDYqSFW8uAWO6UH0C-o7btIseUSCZJyk0XRvpUxFW9sOvnvN5aDhLAjI363mKEVDjFy7dApcSVdicuWCIsta8sXgn1ilCPuVCUxrCPXCuiXOIy_Qoa2rZfPvIR_61RvBTjMenUdU-O3bj51pCCxbsmLUBdOKgjGhzCNqJcZNGWiX6aRholRBqq9bqQC4aLZo"/>
+<div>
+<h1 class="text-lg font-black text-slate-900 dark:text-white">VendingOps</h1>
+<p class="text-xs font-medium text-slate-500">Operational Hub</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 px-4 py-3 mx-2 hover:translate-x-1 duration-200 active:scale-98 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 px-4 py-3 mx-2 hover:translate-x-1 duration-200 active:scale-98 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span>Inventory</span>
+</a>
+<a class="flex items-center gap-3 bg-blue-600 text-white rounded-full shadow-lg shadow-blue-200 dark:shadow-none mx-2 px-4 py-3 active:scale-98 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="local_shipping" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+<span>Logistics</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 px-4 py-3 mx-2 hover:translate-x-1 duration-200 active:scale-98 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span>Revenue</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 px-4 py-3 mx-2 hover:translate-x-1 duration-200 active:scale-98 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="vending_machine">local_convenience_store</span>
+<span>Fleet</span>
+</a>
+</nav>
+<div class="px-4 mt-auto space-y-1">
+<button class="w-full bg-primary text-white py-3 rounded-xl mb-6 font-bold flex items-center justify-center gap-2 shadow-lg shadow-primary/20 hover:bg-primary-dim transition-all">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                New Report
+            </button>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 px-4 py-3 hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+<span>Help Center</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 px-4 py-3 hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</aside>
+<main class="ml-64 min-h-screen">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-40 w-full bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl flex items-center justify-between px-8 py-3 shadow-sm dark:shadow-none font-plus-jakarta text-sm font-semibold">
+<div class="flex items-center gap-6">
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 material-symbols-outlined" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-2 bg-slate-100 border-none rounded-full w-64 focus:ring-2 focus:ring-primary/20 text-sm" placeholder="Search operations..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-blue-50 rounded-full transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-blue-50 rounded-full transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="h-8 w-px bg-slate-100 dark:bg-slate-800 mx-2"></div>
+<div class="flex items-center gap-3 pl-2 cursor-pointer hover:bg-blue-50 p-1 pr-3 rounded-full transition-colors">
+<img alt="Operator Profile" class="w-8 h-8 rounded-full border-2 border-white" data-alt="Close-up portrait of a male logistics operator" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-9_9B6tDPzRBCGsTWAhNlnevp650eTx2LuXZx2SFkdwK_rZsx6ly1ui04tExcgwxnW8fsEurEhpP9tJDxnbEfSkSi61OsTWuIMZx2G-hY4AWAVwsdKAFiw1RIUe3SF9h7WHgNKXsh6HW1Bo6gxkYn4FTQWOR8GonSfvcARawiNCsxV0aX0VrpT2jyO_mdSn8lFC7QrwdLqcU1wPDoyBQ0CHUqs6wA94lA3REaqpPwnmj-yLuN0eS5Zr662a9RqRcI1Sr-ZvCjO6o"/>
+<span class="font-bold text-on-surface">Admin Ops</span>
+</div>
+</div>
+</header>
+<div class="p-10 max-w-7xl mx-auto space-y-10">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h2 class="text-4xl font-headline font-extrabold text-on-surface tracking-tight">Operational Analysis</h2>
+<p class="text-on-surface-variant mt-1">Gashapon Network performance and field logistics overview.</p>
+</div>
+<div class="flex items-center gap-3 bg-surface-container-low p-2 rounded-2xl">
+<span class="material-symbols-outlined text-primary ml-2" data-icon="calendar_today">calendar_today</span>
+<span class="font-bold text-primary px-2">Last 30 Days</span>
+<button class="bg-surface-container-lowest p-2 rounded-xl shadow-sm hover:bg-white transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="expand_more">expand_more</span>
+</button>
+</div>
+</div>
+<!-- KPI Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Revenue -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm hover:translate-y-[-4px] transition-all duration-300">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-primary/10 rounded-2xl">
+<span class="material-symbols-outlined text-primary" data-icon="payments">payments</span>
+</div>
+<span class="text-xs font-bold px-2 py-1 bg-green-100 text-green-700 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="trending_up">trending_up</span> 12%
+                        </span>
+</div>
+<p class="text-on-surface-variant text-sm font-medium">Total Revenue</p>
+<h3 class="text-3xl font-headline font-black text-on-surface mt-1">$42,890</h3>
+</div>
+<!-- Avg Revenue -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm hover:translate-y-[-4px] transition-all duration-300">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-secondary-container/30 rounded-2xl">
+<span class="material-symbols-outlined text-secondary" data-icon="analytics">analytics</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-sm font-medium">Avg. Rev per Machine</p>
+<h3 class="text-3xl font-headline font-black text-on-surface mt-1">$315.40</h3>
+</div>
+<!-- Inventory Shrinkage -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm hover:translate-y-[-4px] transition-all duration-300">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-error-container/10 rounded-2xl">
+<span class="material-symbols-outlined text-error" data-icon="inventory_2">inventory_2</span>
+</div>
+<span class="text-xs font-bold px-2 py-1 bg-error-container text-on-error-container rounded-full flex items-center gap-1">
+                            High Alert
+                        </span>
+</div>
+<p class="text-on-surface-variant text-sm font-medium">Inventory Shrinkage</p>
+<h3 class="text-3xl font-headline font-black text-on-surface mt-1">4.2%</h3>
+</div>
+<!-- Fleet Efficiency -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm hover:translate-y-[-4px] transition-all duration-300">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-tertiary-container/20 rounded-2xl">
+<span class="material-symbols-outlined text-tertiary" data-icon="speed">speed</span>
+</div>
+<div class="w-12 h-1 bg-surface-container-highest rounded-full overflow-hidden self-center ml-2">
+<div class="bg-tertiary h-full w-[94%]"></div>
+</div>
+</div>
+<p class="text-on-surface-variant text-sm font-medium">Fleet Efficiency</p>
+<h3 class="text-3xl font-headline font-black text-on-surface mt-1">94.8%</h3>
+</div>
+</div>
+<!-- Bento Grid Section -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Main Chart -->
+<div class="lg:col-span-8 bg-surface-container-lowest rounded-xl p-8 shadow-sm">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h4 class="text-xl font-headline font-bold text-on-surface">Daily Collections vs. Goal</h4>
+<p class="text-sm text-on-surface-variant">Comparative analysis of daily machine revenue against KPIs</p>
+</div>
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+<span class="text-xs font-bold">Revenue</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-outline-variant"></div>
+<span class="text-xs font-bold">Goal</span>
+</div>
+</div>
+</div>
+<!-- Chart Placeholder -->
+<div class="h-64 flex items-end gap-2 px-4 relative">
+<div class="absolute inset-0 flex flex-col justify-between py-2 border-l border-b border-slate-100">
+<div class="w-full h-px bg-slate-50"></div>
+<div class="w-full h-px bg-slate-50"></div>
+<div class="w-full h-px bg-slate-50"></div>
+<div class="w-full h-px bg-slate-50"></div>
+</div>
+<!-- Simple Bars to simulate chart -->
+<div class="relative w-full h-full flex items-end justify-around pb-2">
+<div class="w-8 bg-primary/20 h-[60%] rounded-t-lg transition-all hover:bg-primary-container relative group">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100">$1.2k</div>
+</div>
+<div class="w-8 bg-primary/40 h-[75%] rounded-t-lg transition-all hover:bg-primary-container"></div>
+<div class="w-8 bg-primary/30 h-[65%] rounded-t-lg transition-all hover:bg-primary-container"></div>
+<div class="w-8 bg-primary/60 h-[85%] rounded-t-lg transition-all hover:bg-primary-container"></div>
+<div class="w-8 bg-primary/50 h-[70%] rounded-t-lg transition-all hover:bg-primary-container"></div>
+<div class="w-8 bg-primary/80 h-[95%] rounded-t-lg transition-all hover:bg-primary-container"></div>
+<div class="w-8 bg-primary h-[80%] rounded-t-lg transition-all hover:bg-primary-container"></div>
+</div>
+</div>
+<div class="flex justify-around mt-4 text-[10px] font-bold text-on-surface-variant">
+<span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span>
+</div>
+</div>
+<!-- Inventory Flow Section -->
+<div class="lg:col-span-4 bg-primary text-white rounded-xl p-8 shadow-xl flex flex-col justify-between overflow-hidden relative">
+<div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16 blur-3xl"></div>
+<div class="relative z-10">
+<h4 class="text-xl font-headline font-bold mb-6">Top Selling Series</h4>
+<div class="space-y-4">
+<div class="flex items-center gap-4 bg-white/10 p-4 rounded-2xl backdrop-blur-md">
+<div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center font-black">#1</div>
+<div class="flex-1">
+<p class="text-xs font-medium text-blue-100 uppercase tracking-widest">Pokemon Retro</p>
+<p class="font-bold text-lg">1,240 sold</p>
+</div>
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+</div>
+<div class="flex items-center gap-4 bg-white/5 p-4 rounded-2xl">
+<div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center font-black">#2</div>
+<div class="flex-1">
+<p class="text-xs font-medium text-blue-100 uppercase tracking-widest">Neon Creatures</p>
+<p class="font-bold text-lg">982 sold</p>
+</div>
+</div>
+<div class="flex items-center gap-4 bg-white/5 p-4 rounded-2xl">
+<div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center font-black">#3</div>
+<div class="flex-1">
+<p class="text-xs font-medium text-blue-100 uppercase tracking-widest">Space Explorers</p>
+<p class="font-bold text-lg">845 sold</p>
+</div>
+</div>
+</div>
+</div>
+<button class="mt-8 bg-white text-primary py-3 rounded-xl font-bold hover:bg-blue-50 transition-all active:scale-95 flex items-center justify-center gap-2">
+                        Inventory Log <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Detailed Data Tables Section -->
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-8">
+<!-- Machine Performance Table -->
+<div class="bg-surface-container-low rounded-xl p-8 overflow-hidden">
+<div class="flex items-center justify-between mb-6">
+<h4 class="text-xl font-headline font-bold text-on-surface">Machine Performance</h4>
+<button class="text-primary font-bold text-sm flex items-center gap-1 hover:underline">
+                            View all <span class="material-symbols-outlined text-sm" data-icon="open_in_new">open_in_new</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-separate border-spacing-y-2">
+<thead>
+<tr class="text-on-surface-variant text-xs font-bold uppercase tracking-wider">
+<th class="pb-4 pl-4">Machine ID</th>
+<th class="pb-4">Location</th>
+<th class="pb-4">Revenue</th>
+<th class="pb-4">Status</th>
+</tr>
+</thead>
+<tbody class="space-y-2">
+<tr class="bg-surface-container-lowest transition-all hover:translate-x-1">
+<td class="py-4 pl-4 rounded-l-xl font-bold text-primary">#GAS-0012</td>
+<td class="py-4 text-sm font-medium">Grand Central Mall</td>
+<td class="py-4 font-bold">$1,420</td>
+<td class="py-4 rounded-r-xl">
+<span class="bg-primary-container text-on-primary-fixed-variant px-3 py-1 rounded-full text-[10px] font-bold uppercase">High Performance</span>
+</td>
+</tr>
+<tr class="bg-surface-container-lowest transition-all hover:translate-x-1">
+<td class="py-4 pl-4 rounded-l-xl font-bold text-primary">#GAS-0045</td>
+<td class="py-4 text-sm font-medium">Downtown Cinema</td>
+<td class="py-4 font-bold">$1,110</td>
+<td class="py-4 rounded-r-xl">
+<span class="bg-primary-container text-on-primary-fixed-variant px-3 py-1 rounded-full text-[10px] font-bold uppercase">High Performance</span>
+</td>
+</tr>
+<tr class="bg-surface-container-lowest transition-all hover:translate-x-1">
+<td class="py-4 pl-4 rounded-l-xl font-bold text-primary">#GAS-0089</td>
+<td class="py-4 text-sm font-medium">Airport Terminal 2</td>
+<td class="py-4 font-bold">$340</td>
+<td class="py-4 rounded-r-xl">
+<span class="bg-tertiary-container text-on-tertiary-fixed-variant px-3 py-1 rounded-full text-[10px] font-bold uppercase">Underperforming</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Operator Productivity Bar Chart Area -->
+<div class="bg-surface-container-low rounded-xl p-8">
+<h4 class="text-xl font-headline font-bold text-on-surface mb-8">Operator Productivity</h4>
+<div class="space-y-8">
+<div class="space-y-2">
+<div class="flex justify-between items-center text-sm">
+<span class="font-bold">Marco Rossini</span>
+<span class="text-on-surface-variant">42 Machines / 98% Route Rate</span>
+</div>
+<div class="h-3 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-primary-container w-[98%] rounded-full"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-center text-sm">
+<span class="font-bold">Sarah Jenkins</span>
+<span class="text-on-surface-variant">38 Machines / 92% Route Rate</span>
+</div>
+<div class="h-3 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-primary-container w-[92%] rounded-full"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-center text-sm">
+<span class="font-bold">Yuki Tanaka</span>
+<span class="text-on-surface-variant">45 Machines / 85% Route Rate</span>
+</div>
+<div class="h-3 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-primary-container w-[85%] rounded-full"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-center text-sm">
+<span class="font-bold">Carlos Mendez</span>
+<span class="text-on-surface-variant">30 Machines / 100% Route Rate</span>
+</div>
+<div class="h-3 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-primary-container w-full rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Stats / Floating Action -->
+<div class="flex justify-center pb-8">
+<div class="bg-inverse-surface text-inverse-on-surface px-8 py-4 rounded-full flex items-center gap-8 shadow-2xl">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-green-400"></span>
+<span class="text-xs font-bold">Network Status: Optimal</span>
+</div>
+<div class="w-px h-4 bg-slate-700"></div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold uppercase tracking-widest opacity-60">Last Sync:</span>
+<span class="text-xs font-bold">2 minutes ago</span>
+</div>
+<button class="bg-primary text-white p-2 rounded-full flex items-center justify-center hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-sm" data-icon="refresh">refresh</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</body></html>

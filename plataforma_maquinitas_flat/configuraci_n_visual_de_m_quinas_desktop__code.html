@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Configuración Visual de Máquinas | Gasha-Logistics Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "inverse-surface": "#000d27",
+                        "background": "#f5f6ff",
+                        "on-tertiary-fixed": "#453900",
+                        "on-primary": "#edf3ff",
+                        "secondary-dim": "#783d4d",
+                        "error-container": "#fb5151",
+                        "surface-container-high": "#d8e2ff",
+                        "tertiary-container": "#ffd709",
+                        "tertiary-fixed": "#ffd709",
+                        "surface-tint": "#005ea2",
+                        "on-primary-fixed-variant": "#003662",
+                        "surface-container-low": "#edf0ff",
+                        "primary": "#005ea2",
+                        "outline-variant": "#9badd7",
+                        "primary-fixed-dim": "#5aa1f0",
+                        "outline": "#65779d",
+                        "primary-fixed": "#69afff",
+                        "on-tertiary": "#fff2cd",
+                        "secondary": "#864959",
+                        "surface-dim": "#c2d4ff",
+                        "surface-container-highest": "#cfddff",
+                        "on-surface-variant": "#495b80",
+                        "secondary-fixed-dim": "#fcaec0",
+                        "on-tertiary-fixed-variant": "#665500",
+                        "error": "#b31b25",
+                        "error-dim": "#9f0519",
+                        "surface-container": "#e0e8ff",
+                        "surface": "#f5f6ff",
+                        "secondary-container": "#ffc1cf",
+                        "surface-variant": "#cfddff",
+                        "on-secondary-fixed-variant": "#793e4e",
+                        "on-primary-container": "#002d53",
+                        "on-tertiary-container": "#5b4b00",
+                        "tertiary-fixed-dim": "#efc900",
+                        "on-error": "#ffefee",
+                        "on-secondary": "#ffeff1",
+                        "on-primary-fixed": "#001125",
+                        "inverse-on-surface": "#8b9dc6",
+                        "on-surface": "#1b2e51",
+                        "primary-dim": "#00518e",
+                        "inverse-primary": "#69afff",
+                        "on-secondary-container": "#6e3545",
+                        "tertiary": "#6c5a00",
+                        "on-error-container": "#570008",
+                        "on-background": "#1b2e51",
+                        "surface-bright": "#f5f6ff",
+                        "primary-container": "#69afff",
+                        "on-secondary-fixed": "#572332",
+                        "secondary-fixed": "#ffc1cf",
+                        "tertiary-dim": "#5e4e00",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    fontFamily: {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .tonal-layering {
+            background-image: radial-gradient(at 0% 0%, rgba(105, 175, 255, 0.05) 0px, transparent 50%),
+                              radial-gradient(at 100% 0%, rgba(255, 193, 207, 0.05) 0px, transparent 50%);
+        }
+        .glass-panel {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .gacha-3d-skew {
+            transform: perspective(1000px) rotateY(-5deg);
+        }
+    </style>
+</head>
+<body class="bg-background font-body text-on-surface antialiased overflow-hidden h-screen flex">
+<!-- SideNavBar Shell -->
+<aside class="h-screen w-64 fixed left-0 top-0 border-r-0 bg-slate-50 dark:bg-slate-950 flex flex-col h-full p-4 gap-2 z-40">
+<div class="mb-8 px-4 py-2">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">local_convenience_store</span>
+</div>
+<div>
+<h1 class="text-lg font-black text-blue-700 font-headline leading-tight">Logistics Hub</h1>
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Operational Play</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 text-slate-500 hover:bg-blue-50/50 hover:text-blue-600 rounded-full px-4 py-3 transition-transform duration-200 ease-out active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-medium text-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 hover:bg-blue-50/50 hover:text-blue-600 rounded-full px-4 py-3 transition-transform duration-200 ease-out active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-medium text-sm">Inventory</span>
+</a>
+<a class="flex items-center gap-3 bg-white text-blue-600 rounded-full px-4 py-3 shadow-sm transition-transform duration-200 ease-out scale-98" href="#">
+<span class="material-symbols-outlined" data-icon="vending_machine" style="font-variation-settings: 'FILL' 1;">local_convenience_store</span>
+<span class="font-medium text-sm">Machines</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 hover:bg-blue-50/50 hover:text-blue-600 rounded-full px-4 py-3 transition-transform duration-200 ease-out active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+<span class="font-medium text-sm">Forecast</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 hover:bg-blue-50/50 hover:text-blue-600 rounded-full px-4 py-3 transition-transform duration-200 ease-out active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-medium text-sm">Settings</span>
+</a>
+</nav>
+<div class="mt-auto pt-4 border-t border-outline-variant/10">
+<button class="w-full bg-primary text-on-primary font-bold py-4 rounded-full flex items-center justify-center gap-2 shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined">add</span>
+                New Deployment
+            </button>
+<a class="flex items-center gap-3 text-slate-500 px-4 py-3 mt-4 hover:bg-error/5 hover:text-error rounded-full" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-medium text-sm">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="ml-64 flex-1 h-full tonal-layering p-10 overflow-hidden flex flex-col gap-8">
+<!-- Top Navigation -->
+<header class="flex justify-between items-center w-full">
+<div class="flex flex-col">
+<nav class="flex items-center gap-2 text-on-surface-variant text-sm font-medium mb-1">
+<span>Machines</span>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="text-primary">Configuración Visual</span>
+</nav>
+<h2 class="text-3xl font-extrabold font-headline tracking-tight text-on-surface">Configuración Visual de Máquinas</h2>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="pl-12 pr-6 py-3 bg-surface-container-lowest border-none rounded-full w-64 text-sm focus:ring-2 focus:ring-primary shadow-sm" placeholder="Search components..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="w-12 h-12 flex items-center justify-center rounded-full bg-surface-container-lowest text-on-surface hover:bg-surface-container transition-colors shadow-sm">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="w-12 h-12 rounded-full overflow-hidden border-2 border-primary-container">
+<img class="w-full h-full object-cover" data-alt="Admin User Profile Avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNV-psx8KRjVR57foAzvsB7X_POuQN6xSDKrQNjS5YKr4czk8jH-iP5us8H_nM-8DdaX50rQjohG2OtQHEjseQ-qKR-oGpTQ2FKzbMgW3YGz_dRBaFOpxkbPRA3q3kI-MyDcKr1Wnr7efRhPg2Zos3hq_S7BMlUXYzRNHUyhhdiJ9yKPDV5_T5IoOwqVpEwb1nGaaqUzw-Y97LXtNW942TbTMMr_W81ENCoa_JEGPuC-X8EbidlNyA6WBoQiRoOSozQMBdDwb0d5Y"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Dynamic Grid Layout -->
+<div class="flex-1 grid grid-cols-12 gap-8 items-stretch overflow-hidden">
+<!-- Sidebar Metadata Panel -->
+<div class="col-span-3 space-y-6 flex flex-col">
+<div class="bg-surface-container-lowest p-8 rounded-xl border border-outline-variant/10 shadow-sm flex-1">
+<div class="mb-8">
+<div class="text-[10px] font-black tracking-widest text-primary uppercase mb-2">Machine Profile</div>
+<h3 class="text-2xl font-bold font-headline mb-1">Gacha-Pro Max</h3>
+<div class="inline-flex items-center px-3 py-1 rounded-full bg-surface-container text-xs font-bold text-on-surface-variant">
+                            #MM-9920-X
+                        </div>
+</div>
+<div class="space-y-6">
+<div class="space-y-3">
+<div class="flex justify-between text-xs font-bold uppercase tracking-wider text-on-surface-variant">
+<span>Total Capacity</span>
+<span class="text-primary">78%</span>
+</div>
+<div class="h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-primary-fixed w-[78%] rounded-full"></div>
+</div>
+</div>
+<div class="grid grid-cols-1 gap-3">
+<div class="bg-surface-container-low p-4 rounded-lg flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-primary">sensors</span>
+</div>
+<div>
+<div class="text-[10px] text-on-surface-variant font-bold uppercase">Status</div>
+<div class="text-sm font-bold text-green-600 flex items-center gap-1">
+<div class="w-2 h-2 rounded-full bg-green-500"></div>
+                                        Online
+                                    </div>
+</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-lg flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-primary">location_on</span>
+</div>
+<div>
+<div class="text-[10px] text-on-surface-variant font-bold uppercase">Location</div>
+<div class="text-sm font-bold">Akihabara Central Hub</div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-8">
+<button class="w-full bg-white border-2 border-primary-container text-primary font-bold py-4 rounded-full flex items-center justify-center gap-2 hover:bg-primary-container/10 transition-all active:scale-95 group">
+<span class="material-symbols-outlined group-hover:rotate-180 transition-transform duration-300">edit</span>
+                            Edit Configuration
+                        </button>
+</div>
+</div>
+<!-- Secondary Info Card -->
+<div class="bg-primary p-6 rounded-xl text-on-primary shadow-lg shadow-primary/30">
+<div class="flex items-start justify-between mb-4">
+<span class="material-symbols-outlined text-3xl opacity-50">tips_and_updates</span>
+<span class="text-[10px] bg-white/20 px-2 py-1 rounded text-white font-bold uppercase tracking-widest">Efficiency Tip</span>
+</div>
+<p class="text-sm leading-relaxed font-medium">Slot #4 is trending 30% faster. Consider swapping 'Serie Pokémon V1' with High-Premium Stock.</p>
+</div>
+</div>
+<!-- 3D Gacha Visualization -->
+<div class="col-span-9 bg-surface-container-lowest rounded-xl border border-outline-variant/10 shadow-sm overflow-hidden flex flex-col relative">
+<!-- Interaction Header -->
+<div class="p-6 border-b border-surface-container flex items-center justify-between z-10 bg-white/80 glass-panel">
+<div class="flex items-center gap-4">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-white bg-secondary-container flex items-center justify-center"><span class="material-symbols-outlined text-xs">category</span></div>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-tertiary-container flex items-center justify-center"><span class="material-symbols-outlined text-xs">local_fire_department</span></div>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-primary-container flex items-center justify-center text-xs font-bold">+4</div>
+</div>
+<p class="text-xs font-bold text-on-surface-variant">6 Active Canisters / 2 Maintenance</p>
+</div>
+<div class="flex items-center gap-2">
+<div class="px-4 py-2 bg-surface-container-low rounded-full flex items-center gap-2 text-xs font-bold text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">view_in_ar</span>
+                            Isometric View
+                        </div>
+</div>
+</div>
+<!-- Visual Grid Canvas -->
+<div class="flex-1 p-12 overflow-y-auto bg-slate-50/50 flex items-center justify-center">
+<!-- The Gacha Machine Structure -->
+<div class="gacha-3d-skew w-full max-w-4xl relative">
+<!-- Machine Body -->
+<div class="bg-white rounded-lg p-6 shadow-2xl shadow-on-surface/5 border-l-8 border-primary relative overflow-hidden">
+<!-- Interior Glow -->
+<div class="absolute inset-0 bg-gradient-to-tr from-primary/5 via-transparent to-primary/5 pointer-events-none"></div>
+<!-- Slots Grid -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+<!-- Slot 1 -->
+<div class="bg-surface-container-lowest border-2 border-dashed border-outline-variant/30 p-4 rounded-xl flex flex-col gap-4 group hover:border-primary hover:shadow-xl hover:shadow-primary/10 transition-all cursor-grab active:cursor-grabbing">
+<div class="relative h-32 rounded-lg bg-surface-container-low overflow-hidden flex items-center justify-center">
+<img class="w-full h-full object-cover mix-blend-multiply opacity-80 group-hover:scale-110 transition-transform duration-500" data-alt="Pokemon V1 Product Gacha Capsules" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALO2an1S8hmeWZYM2iGcF-PWe4mfRV7dXaUhadjU-xNYUyTelc2nt1YNnp9y15sehr1JzJmmeGkTJrAWZYfs1HbktTubPlQOrQOo1Hy-A-pHRr5u_A-R414U7LKpCYnZCABY7B16KYA3EMmfZy9VwIy6lCNGDk3NWJNJZDXiwrY3Cu9u5g9XNRRekIKjYxUmYMJ2CQ3kuSF-v751Rud5UT2jGaBuQVoS9JBIRfR5xR8b-G_pJgdFPLZtPqLGYboFq60pS7keJpxVs"/>
+<div class="absolute top-2 right-2 px-2 py-1 rounded bg-white/90 glass-panel text-[10px] font-black tracking-tighter shadow-sm">SLOT 01</div>
+</div>
+<div>
+<h4 class="text-sm font-bold truncate">Serie Pokémon V1</h4>
+<div class="flex items-center justify-between mt-2">
+<span class="text-[10px] font-bold text-on-surface-variant">50/100 Units</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-container text-[10px] font-black text-on-primary-fixed-variant">ACTIVE</span>
+</div>
+</div>
+<div class="h-1 bg-surface-container-highest rounded-full overflow-hidden mt-1">
+<div class="h-full bg-primary w-1/2 rounded-full"></div>
+</div>
+</div>
+<!-- Slot 2 -->
+<div class="bg-surface-container-lowest border-2 border-dashed border-outline-variant/30 p-4 rounded-xl flex flex-col gap-4 group hover:border-primary hover:shadow-xl hover:shadow-primary/10 transition-all cursor-grab active:cursor-grabbing">
+<div class="relative h-32 rounded-lg bg-surface-container-low overflow-hidden flex items-center justify-center">
+<img class="w-full h-full object-cover mix-blend-multiply opacity-80 group-hover:scale-110 transition-transform duration-500" data-alt="Classic Arcade Collectibles Capsules" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqqlfATpUyglj2EGMpS-SYJh4OcQZSMYN3mBeSaglShl-RWxRdXzHmfbPe5tVSLyzAUYvFMLbfrsdJTo5rbgx3dwttGIjOxCRtcuXizEblcd74TCmxFcOZhKgKsgg4_wJRNHdCP-Jgzzg6HFJe85uGTHnojmAE5AVocpDWT-CLCGVRGVhoJ9524506w_tLotcFB_kCR6XWCVmFFQ8MGaBibajewGwUFE39GHms_ATMivILo_EVjzknAbORmuOp1fliXxwkAnwql44"/>
+<div class="absolute top-2 right-2 px-2 py-1 rounded bg-white/90 glass-panel text-[10px] font-black tracking-tighter shadow-sm">SLOT 02</div>
+</div>
+<div>
+<h4 class="text-sm font-bold truncate">Arcade Legends</h4>
+<div class="flex items-center justify-between mt-2">
+<span class="text-[10px] font-bold text-on-surface-variant">92/100 Units</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-container text-[10px] font-black text-on-primary-fixed-variant">ACTIVE</span>
+</div>
+</div>
+<div class="h-1 bg-surface-container-highest rounded-full overflow-hidden mt-1">
+<div class="h-full bg-primary w-[92%] rounded-full"></div>
+</div>
+</div>
+<!-- Slot 3 (Warning State) -->
+<div class="bg-tertiary-container/5 border-2 border-tertiary-container p-4 rounded-xl flex flex-col gap-4 group hover:shadow-xl hover:shadow-tertiary/10 transition-all cursor-grab active:cursor-grabbing relative">
+<div class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center animate-bounce">
+<span class="material-symbols-outlined text-xs">priority_high</span>
+</div>
+<div class="relative h-32 rounded-lg bg-tertiary-container/20 overflow-hidden flex items-center justify-center">
+<img class="w-full h-full object-cover mix-blend-multiply opacity-80 group-hover:scale-110 transition-transform duration-500" data-alt="Limited Edition Gold Capsules" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgH15-dYJLb_Cz8GAP4rvyQ93NmJGd1q5uOxGjCWSgd5AR-cfutjK1osavpwnoGrs8nKLmdLNUC_mSTPDqeQQZfzp_D8U8sa2jXtzLSF96HF3WhIXiDDoXH0FmjAgmc-z4KrBxVVWmVtpnxloJC3niGbOQNqM6V-ActDiUfN64H0O1xwMfU-6kHX-QvBLbpVGubcsjxL0vfezogcy30twvobUjEyR0OHY9BSDOwwdVm2xpIKqo-cC12Pmjw_HO3r1K7cLN15ag9Ug"/>
+<div class="absolute top-2 right-2 px-2 py-1 rounded bg-white/90 glass-panel text-[10px] font-black tracking-tighter shadow-sm">SLOT 03</div>
+</div>
+<div>
+<h4 class="text-sm font-bold truncate">Gold Edition Z</h4>
+<div class="flex items-center justify-between mt-2">
+<span class="text-[10px] font-bold text-on-surface-variant">08/100 Units</span>
+<span class="px-2 py-0.5 rounded-full bg-tertiary text-[10px] font-black text-on-tertiary-fixed-variant">LOW STOCK</span>
+</div>
+</div>
+<div class="h-1 bg-tertiary-fixed-dim rounded-full overflow-hidden mt-1">
+<div class="h-full bg-tertiary w-[8%] rounded-full"></div>
+</div>
+</div>
+<!-- Slot 4 -->
+<div class="bg-surface-container-lowest border-2 border-dashed border-outline-variant/30 p-4 rounded-xl flex flex-col gap-4 group hover:border-primary hover:shadow-xl hover:shadow-primary/10 transition-all cursor-grab active:cursor-grabbing">
+<div class="relative h-32 rounded-lg bg-surface-container-low overflow-hidden flex items-center justify-center">
+<img class="w-full h-full object-cover mix-blend-multiply opacity-80 group-hover:scale-110 transition-transform duration-500" data-alt="Mecha Warriors Toy Capsules" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnNRPVSa8ZE5o3CAptKoTPgqo76-L55FR8wYIj8JqpYKNBiMHu64HRh1xCKEgce8mmBZhwa9jXdhMubk3CRNNbHPw6r-P7-AA1vsC6QOUNlioOHv1WnRKm2vhAFtXQbQARlpTPKrg_U9BCSm48bM9qebNuLU8yTCqrZ5_mOSFt_2ChZiOIWVUxOF4cfaEM_ya4X-zv2txHIWqhdYJkr7_ESipzfNP6F_1qG03ECo4Ku8niTmEbPys5GF8I4dq10w1rsFwlYPHsBtk"/>
+<div class="absolute top-2 right-2 px-2 py-1 rounded bg-white/90 glass-panel text-[10px] font-black tracking-tighter shadow-sm">SLOT 04</div>
+</div>
+<div>
+<h4 class="text-sm font-bold truncate">Mecha Warriors</h4>
+<div class="flex items-center justify-between mt-2">
+<span class="text-[10px] font-bold text-on-surface-variant">44/100 Units</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-container text-[10px] font-black text-on-primary-fixed-variant">ACTIVE</span>
+</div>
+</div>
+<div class="h-1 bg-surface-container-highest rounded-full overflow-hidden mt-1">
+<div class="h-full bg-primary w-[44%] rounded-full"></div>
+</div>
+</div>
+<!-- Slot 5 (Empty/Unassigned) -->
+<div class="bg-surface-container border-2 border-dotted border-outline-variant p-4 rounded-xl flex flex-col items-center justify-center gap-2 group hover:bg-surface-variant transition-all cursor-pointer">
+<div class="w-12 h-12 rounded-full border-2 border-white bg-white/50 flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-outline-variant">add_box</span>
+</div>
+<div class="text-[10px] font-black uppercase text-on-surface-variant opacity-60">Slot 05 Empty</div>
+<div class="text-xs font-bold text-primary group-hover:underline">Assign Product</div>
+</div>
+<!-- Slot 6 (Maintenance) -->
+<div class="bg-secondary-container/10 border-2 border-secondary p-4 rounded-xl flex flex-col gap-4 group opacity-70 grayscale hover:grayscale-0 transition-all cursor-not-allowed">
+<div class="relative h-32 rounded-lg bg-secondary-container/20 overflow-hidden flex items-center justify-center">
+<div class="absolute inset-0 flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-4xl text-secondary">build</span>
+</div>
+<div class="absolute top-2 right-2 px-2 py-1 rounded bg-white/90 glass-panel text-[10px] font-black tracking-tighter shadow-sm">SLOT 06</div>
+</div>
+<div>
+<h4 class="text-sm font-bold truncate">Cyber-Cat Pins</h4>
+<div class="flex items-center justify-between mt-2">
+<span class="text-[10px] font-bold text-on-surface-variant">Offline</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary text-[10px] font-black text-white">REPAIR</span>
+</div>
+</div>
+</div>
+<!-- Remaining Slots Placeholder -->
+<div class="col-span-2 bg-surface-container-low rounded-xl border-2 border-dashed border-outline-variant/30 flex items-center justify-center p-8 gap-4 opacity-40">
+<span class="material-symbols-outlined text-4xl">inventory</span>
+<div class="text-xs font-bold font-headline">Expandable Slots Available<br/><span class="text-primary text-[10px]">UPGRADE GACHA-PRO MAX</span></div>
+</div>
+</div>
+</div>
+<!-- 3D Accents: The Base -->
+<div class="h-4 bg-primary-dim w-full rounded-b-lg mt-1 opacity-40 -skew-x-3"></div>
+<div class="h-8 bg-slate-200/50 w-full blur-xl rounded-full absolute -bottom-12 -z-10"></div>
+</div>
+</div>
+<!-- Control Bar -->
+<div class="p-4 bg-surface-container-low flex justify-between items-center px-8 border-t border-surface-container">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="text-[10px] font-black uppercase text-on-surface-variant">Optimal Flow</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-tertiary"></span>
+<span class="text-[10px] font-black uppercase text-on-surface-variant">Needs Restock</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="px-6 py-2 text-sm font-bold text-on-surface-variant hover:text-primary transition-colors">Discard Changes</button>
+<button class="px-8 py-3 bg-primary text-on-primary font-bold rounded-full shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all">
+                            Save Layout
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual FAB - Only for relevant screens -->
+<button class="fixed bottom-10 right-10 w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center shadow-2xl hover:scale-110 active:scale-90 transition-all z-50">
+<span class="material-symbols-outlined text-3xl" data-weight="fill">view_in_ar</span>
+</button>
+</body></html>

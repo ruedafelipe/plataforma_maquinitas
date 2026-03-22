@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Historial de Viajes - Maquinitas</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-primary-fixed": "#001125",
+              "inverse-primary": "#69afff",
+              "inverse-on-surface": "#8b9dc6",
+              "primary-container": "#69afff",
+              "on-tertiary-fixed-variant": "#665500",
+              "surface-dim": "#c2d4ff",
+              "surface": "#f5f6ff",
+              "on-primary-fixed-variant": "#003662",
+              "secondary-fixed": "#ffc1cf",
+              "primary-fixed": "#69afff",
+              "on-primary-container": "#002d53",
+              "tertiary-fixed": "#ffd709",
+              "on-error-container": "#570008",
+              "secondary-container": "#ffc1cf",
+              "outline": "#65779d",
+              "on-tertiary": "#fff2cd",
+              "primary": "#005ea2",
+              "secondary-fixed-dim": "#fcaec0",
+              "surface-container": "#e0e8ff",
+              "on-tertiary-container": "#5b4b00",
+              "on-secondary-container": "#6e3545",
+              "on-surface-variant": "#495b80",
+              "tertiary-dim": "#5e4e00",
+              "error": "#b31b25",
+              "primary-dim": "#00518e",
+              "on-secondary-fixed": "#572332",
+              "surface-container-low": "#edf0ff",
+              "background": "#f5f6ff",
+              "surface-tint": "#005ea2",
+              "on-tertiary-fixed": "#453900",
+              "surface-variant": "#cfddff",
+              "tertiary-fixed-dim": "#efc900",
+              "surface-bright": "#f5f6ff",
+              "error-container": "#fb5151",
+              "inverse-surface": "#000d27",
+              "tertiary-container": "#ffd709",
+              "tertiary": "#6c5a00",
+              "on-secondary": "#ffeff1",
+              "primary-fixed-dim": "#5aa1f0",
+              "secondary-dim": "#783d4d",
+              "surface-container-lowest": "#ffffff",
+              "on-surface": "#1b2e51",
+              "secondary": "#864959",
+              "on-primary": "#edf3ff",
+              "error-dim": "#9f0519",
+              "surface-container-high": "#d8e2ff",
+              "outline-variant": "#9badd7",
+              "on-secondary-fixed-variant": "#793e4e",
+              "on-error": "#ffefee",
+              "surface-container-highest": "#cfddff",
+              "on-background": "#1b2e51"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        display: inline-block;
+        line-height: 1;
+        text-transform: none;
+        letter-spacing: normal;
+        word-wrap: normal;
+        white-space: nowrap;
+        direction: ltr;
+      }
+      body { font-family: 'Inter', sans-serif; }
+      h1, h2, h3, .font-headline { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-[#f5f6ff]/80 dark:bg-[#1b2e51]/80 backdrop-blur-xl shadow-[0_16px_32px_-12px_rgba(27,46,81,0.06)] flex justify-between items-center px-6 py-4">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-black text-[#005ea2] dark:text-[#69afff] tracking-tighter">Maquinitas</span>
+<div class="hidden md:flex gap-6">
+<a class="text-[#495b80] dark:text-slate-400 font-medium hover:bg-[#edf0ff] dark:hover:bg-slate-800 transition-colors duration-200 px-3 py-1 rounded-lg" href="#">Rutas</a>
+<a class="text-[#005ea2] dark:text-[#69afff] border-b-2 border-[#005ea2] font-bold px-3 py-1" href="#">Historial</a>
+<a class="text-[#495b80] dark:text-slate-400 font-medium hover:bg-[#edf0ff] dark:hover:bg-slate-800 transition-colors duration-200 px-3 py-1 rounded-lg" href="#">Reportes</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-[#005ea2] active:scale-95 transition-transform"><span class="material-symbols-outlined">notifications</span></button>
+<button class="p-2 text-[#005ea2] active:scale-95 transition-transform"><span class="material-symbols-outlined">settings</span></button>
+<img class="w-10 h-10 rounded-full object-cover ring-2 ring-primary-container" data-alt="Operator profile picture professional headshot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-CV2D3ETxOLxNQ4cfyvYEJSAWfYYK4KOcnmAmIyTwxnBnR6OxPbQJhtewIqRxN1jqgDDNjmlZK6gK0q6D-kkAL1Gpfpcv12I3CAnkU53uHLs-RFBJZ86Ua_Rx9ZwV2jsi8debJD5k3AN4yt14GlFX2N-BZKmXAxL3bu8AZRR2qpiETmpdMu5GZTTQRmHMkEH4ywd3JDLdM9qloSSEoBrGFTevTSzawycrFa9NS2k1Dtk7UgD6aIZNLQU3TznouOhZUr86w9OJJa4"/>
+</div>
+</nav>
+<!-- Side Navigation Bar (Desktop Only) -->
+<aside class="hidden lg:flex flex-col py-8 fixed left-0 top-0 h-full z-40 bg-[#edf0ff] dark:bg-[#1b2e51] h-screen w-64 pt-24">
+<div class="px-6 mb-8">
+<h2 class="text-xl font-bold text-[#1b2e51] dark:text-white">Operaciones</h2>
+<p class="text-xs text-on-surface-variant font-medium">Maquinitas Fleet</p>
+</div>
+<nav class="space-y-2 px-4">
+<a class="flex items-center gap-3 px-4 py-3 text-[#495b80] dark:text-slate-400 hover:bg-white/50 dark:hover:bg-white/10 rounded-2xl transition-all font-semibold text-sm" href="#">
+<span class="material-symbols-outlined">calendar_month</span> Rutas
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 bg-[#ffffff] dark:bg-[#69afff]/20 text-[#005ea2] dark:text-[#69afff] rounded-2xl shadow-sm font-semibold text-sm" href="#">
+<span class="material-symbols-outlined">route</span> Historial
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#495b80] dark:text-slate-400 hover:bg-white/50 dark:hover:bg-white/10 rounded-2xl transition-all font-semibold text-sm" href="#">
+<span class="material-symbols-outlined">analytics</span> Producción
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#495b80] dark:text-slate-400 hover:bg-white/50 dark:hover:bg-white/10 rounded-2xl transition-all font-semibold text-sm" href="#">
+<span class="material-symbols-outlined">database</span> Tokens
+            </a>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="lg:ml-64 pt-24 pb-20 px-6 md:px-10 max-w-7xl mx-auto">
+<!-- Header Section -->
+<header class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<h1 class="text-4xl font-extrabold text-on-surface tracking-tight mb-2">Historial de Viajes</h1>
+<p class="text-on-surface-variant font-medium">Gestiona y audita las visitas de la flota en tiempo real.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 bg-surface-container-lowest text-primary font-bold px-6 py-3 rounded-2xl shadow-sm active:scale-95 transition-all">
+<span class="material-symbols-outlined">download</span> Exportar
+                </button>
+<button class="flex items-center gap-2 bg-primary text-on-primary font-bold px-6 py-3 rounded-2xl shadow-lg active:scale-95 transition-all">
+<span class="material-symbols-outlined">add</span> Nueva Ruta
+                </button>
+</div>
+</header>
+<!-- Stats Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm">
+<span class="text-on-surface-variant text-xs font-bold uppercase tracking-widest mb-2 block">Total Viajes</span>
+<div class="flex items-center justify-between">
+<span class="text-3xl font-black text-on-surface">1,284</span>
+<span class="text-primary-container bg-on-primary-fixed-variant/10 px-2 py-1 rounded text-xs font-bold">+12%</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm">
+<span class="text-on-surface-variant text-xs font-bold uppercase tracking-widest mb-2 block">Exitosos</span>
+<div class="flex items-center justify-between">
+<span class="text-3xl font-black text-on-surface">1,142</span>
+<div class="w-12 h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[88%] rounded-full"></div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm">
+<span class="text-on-surface-variant text-xs font-bold uppercase tracking-widest mb-2 block">Incidentes</span>
+<div class="flex items-center justify-between">
+<span class="text-3xl font-black text-error">42</span>
+<span class="material-symbols-outlined text-error">warning</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border-2 border-primary-container/20">
+<span class="text-on-surface-variant text-xs font-bold uppercase tracking-widest mb-2 block">Eficiencia</span>
+<div class="flex items-center justify-between">
+<span class="text-3xl font-black text-primary">94.2%</span>
+<span class="material-symbols-outlined text-primary-container">trending_up</span>
+</div>
+</div>
+</section>
+<!-- Filters Section -->
+<section class="bg-surface-container-low p-6 rounded-lg mb-8 flex flex-wrap items-center gap-4">
+<div class="flex-1 min-w-[240px] relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-12 pr-4 py-3 bg-surface-container-lowest border-none rounded-xl text-sm focus:ring-2 focus:ring-primary-container transition-all" placeholder="Buscar por operador o ubicación..." type="text"/>
+</div>
+<div class="flex items-center gap-3">
+<select class="bg-surface-container-lowest border-none rounded-xl text-sm py-3 px-4 pr-10 focus:ring-2 focus:ring-primary-container">
+<option>Todos los Estados</option>
+<option>Exitoso</option>
+<option>Con Incidentes</option>
+<option>En Curso</option>
+</select>
+<select class="bg-surface-container-lowest border-none rounded-xl text-sm py-3 px-4 pr-10 focus:ring-2 focus:ring-primary-container">
+<option>Últimos 30 días</option>
+<option>Esta semana</option>
+<option>Mes anterior</option>
+</select>
+<button class="bg-primary-container/20 text-primary p-3 rounded-xl hover:bg-primary-container/30 transition-colors">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+</section>
+<!-- Main Table Content -->
+<section class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm">
+<div class="overflow-x-auto">
+<table class="w-full border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-left">
+<th class="px-6 py-4 text-xs font-bold text-on-surface-variant uppercase tracking-widest">Operador</th>
+<th class="px-6 py-4 text-xs font-bold text-on-surface-variant uppercase tracking-widest">Fecha y Hora</th>
+<th class="px-6 py-4 text-xs font-bold text-on-surface-variant uppercase tracking-widest">Ubicación / Ruta</th>
+<th class="px-6 py-4 text-xs font-bold text-on-surface-variant uppercase tracking-widest">Estado Final</th>
+<th class="px-6 py-4 text-xs font-bold text-on-surface-variant uppercase tracking-widest text-right">Acciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center text-primary font-bold">JD</div>
+<div>
+<p class="font-bold text-on-surface">Juan Delgado</p>
+<p class="text-xs text-on-surface-variant">ID: #8821</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<p class="text-sm font-semibold text-on-surface">24 Oct, 2023</p>
+<p class="text-xs text-on-surface-variant">09:15 AM - 14:30 PM</p>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-sm">location_on</span>
+<div>
+<p class="text-sm font-semibold">Zona Norte - CC Unicentro</p>
+<p class="text-xs text-on-surface-variant">4 puntos de visita</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-secondary-container text-on-secondary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Exitoso
+                                </span>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="text-primary font-bold text-sm flex items-center gap-1 ml-auto group-hover:underline">
+                                    Detalles <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-tertiary-container/20 flex items-center justify-center text-tertiary font-bold">MR</div>
+<div>
+<p class="font-bold text-on-surface">Marta Rodríguez</p>
+<p class="text-xs text-on-surface-variant">ID: #9102</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<p class="text-sm font-semibold text-on-surface">23 Oct, 2023</p>
+<p class="text-xs text-on-surface-variant">08:00 AM - 17:00 PM</p>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-sm">location_on</span>
+<div>
+<p class="text-sm font-semibold">Sector Financiero - BBVA</p>
+<p class="text-xs text-on-surface-variant">2 puntos de visita</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-tertiary-container text-on-tertiary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Con Incidentes
+                                </span>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="text-primary font-bold text-sm flex items-center gap-1 ml-auto group-hover:underline">
+                                    Detalles <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center text-primary font-bold">CM</div>
+<div>
+<p class="font-bold text-on-surface">Carlos Mendoza</p>
+<p class="text-xs text-on-surface-variant">ID: #7743</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<p class="text-sm font-semibold text-on-surface">23 Oct, 2023</p>
+<p class="text-xs text-on-surface-variant">10:30 AM - 12:45 PM</p>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-sm">location_on</span>
+<div>
+<p class="text-sm font-semibold">Centro Histórico</p>
+<p class="text-xs text-on-surface-variant">6 puntos de visita</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-secondary-container text-on-secondary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Exitoso
+                                </span>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="text-primary font-bold text-sm flex items-center gap-1 ml-auto group-hover:underline">
+                                    Detalles <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center text-primary font-bold">LS</div>
+<div>
+<p class="font-bold text-on-surface">Laura Salazar</p>
+<p class="text-xs text-on-surface-variant">ID: #8112</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<p class="text-sm font-semibold text-on-surface">22 Oct, 2023</p>
+<p class="text-xs text-on-surface-variant">07:00 AM - 15:30 PM</p>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-sm">location_on</span>
+<div>
+<p class="text-sm font-semibold">Aeropuerto Internacional</p>
+<p class="text-xs text-on-surface-variant">8 puntos de visita</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-primary-container text-on-primary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> En Curso
+                                </span>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="text-primary font-bold text-sm flex items-center gap-1 ml-auto group-hover:underline">
+                                    Detalles <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="p-6 border-t border-surface-container flex items-center justify-between">
+<span class="text-xs font-bold text-on-surface-variant uppercase tracking-widest">Mostrando 1-10 de 1,284 viajes</span>
+<div class="flex gap-2">
+<button class="p-2 bg-surface-container text-on-surface-variant rounded-lg active:scale-95 transition-all"><span class="material-symbols-outlined">chevron_left</span></button>
+<button class="px-4 py-2 bg-primary text-on-primary rounded-lg font-bold">1</button>
+<button class="px-4 py-2 bg-surface-container text-on-surface rounded-lg font-bold hover:bg-surface-variant transition-colors">2</button>
+<button class="px-4 py-2 bg-surface-container text-on-surface rounded-lg font-bold hover:bg-surface-variant transition-colors">3</button>
+<button class="p-2 bg-surface-container text-on-surface-variant rounded-lg active:scale-95 transition-all"><span class="material-symbols-outlined">chevron_right</span></button>
+</div>
+</div>
+</section>
+<!-- Visual Analytics Preview Card -->
+<section class="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-8">
+<div class="bg-surface-container-low rounded-xl p-8 relative overflow-hidden group">
+<div class="relative z-10">
+<h3 class="text-2xl font-black text-on-surface mb-2">Mapa de Cobertura</h3>
+<p class="text-on-surface-variant mb-6 text-sm">Visualización geográfica de los viajes de hoy.</p>
+<div class="w-full h-64 bg-surface-container-highest rounded-lg flex items-center justify-center border-4 border-surface-container-lowest overflow-hidden">
+<img class="w-full h-full object-cover grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700" data-alt="Satellite map view of urban city grid routes" data-location="Mexico City" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2pmgsSgtnPJIsU6hwv3Pg2W2XFGBC7aj_-bbkuHJ_p9ahcQAl_nuvz3jtiJM8_AlNE4v3KV_BgomYbKp2snVGH6eORSQr0TpdmDfiOm43u3QDlpMoQMV3TXur7FYFjjxPKm3wV2kYGHljDq2er9iG_OVJW8ijeTfRZraB_oWOBiZtzt4wpX9uPc7Jam6aa2uPoRoN8M-V5sLFZW3DK7pHQBkqhjGk2NvJSN2IVhoHxmm2nYNjrYjnmDVj4kU66A_Q59EMJKVOlss"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="bg-primary text-on-primary px-4 py-2 rounded-full font-bold flex items-center gap-2 shadow-xl animate-pulse">
+<span class="material-symbols-outlined">my_location</span> Ver Mapa Real
+                             </div>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-primary p-8 rounded-xl flex flex-col justify-between text-on-primary shadow-xl">
+<div>
+<h3 class="text-2xl font-black mb-2">Optimización de Rutas</h3>
+<p class="opacity-80 text-sm mb-6">El sistema ha sugerido 3 cambios para mejorar los tiempos de respuesta esta semana.</p>
+</div>
+<div class="flex items-center gap-4">
+<img class="w-24 h-24 rounded-lg object-cover ring-2 ring-primary-container" data-alt="Data visualization dashboard showing growth charts" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDV1z8K6M3oIgUBQASd1wN_PTH8VTqseMd-_1_bCGr8UfvOZfPwBghwKVdAgQiBmxm5Z4VR4Hldlk-WOsirgwGM4S6_WYQX4klBHNtbYzLt-6vOnhPakoqhrXsdtTIIcdehtl6yZ_nQJ_Gq7AsTwjiY0h7L2CAutl7LvGK95NjW2f10Zp3KVlf1ZbEwRAlsoEn00iNA2l8BjNF8Sb7kR1J5kh9Mlb8zO5yG-wHFJl2Gs1DYxAxeIF1aHm-FWqk6lz3kdetw5e3pG_4"/>
+<div>
+<p class="text-4xl font-black">18.5%</p>
+<p class="text-xs font-bold uppercase tracking-widest opacity-70">Ahorro en combustible</p>
+</div>
+</div>
+<button class="mt-8 bg-on-primary text-primary font-bold py-4 rounded-xl active:scale-95 transition-all shadow-lg">Analizar Sugerencias</button>
+</div>
+</section>
+</main>
+<!-- Bottom Nav for Mobile -->
+<nav class="lg:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pt-3 pb-8 bg-white/90 dark:bg-[#1b2e51]/95 backdrop-blur-lg shadow-[0_-8px_32px_rgba(27,46,81,0.08)] z-50 rounded-t-[3rem]">
+<div class="flex flex-col items-center justify-center text-[#495b80] dark:text-slate-400">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-['Inter'] text-[10px] font-bold uppercase tracking-widest mt-1">Rutas</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-[#69afff]/20 text-[#005ea2] dark:text-[#69afff] rounded-full px-6 py-2">
+<span class="material-symbols-outlined">history</span>
+<span class="font-['Inter'] text-[10px] font-bold uppercase tracking-widest mt-1">Historial</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#495b80] dark:text-slate-400">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="font-['Inter'] text-[10px] font-bold uppercase tracking-widest mt-1">Reportes</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#495b80] dark:text-slate-400">
+<span class="material-symbols-outlined">generating_tokens</span>
+<span class="font-['Inter'] text-[10px] font-bold uppercase tracking-widest mt-1">Tokens</span>
+</div>
+</nav>
+</body></html>

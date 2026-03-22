@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Forecast y Bodegas Multi-ciudad | Gasha-Logistics Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "inverse-surface": "#000d27",
+                        "background": "#f5f6ff",
+                        "on-tertiary-fixed": "#453900",
+                        "on-primary": "#edf3ff",
+                        "secondary-dim": "#783d4d",
+                        "error-container": "#fb5151",
+                        "surface-container-high": "#d8e2ff",
+                        "tertiary-container": "#ffd709",
+                        "tertiary-fixed": "#ffd709",
+                        "surface-tint": "#005ea2",
+                        "on-primary-fixed-variant": "#003662",
+                        "surface-container-low": "#edf0ff",
+                        "primary": "#005ea2",
+                        "outline-variant": "#9badd7",
+                        "primary-fixed-dim": "#5aa1f0",
+                        "outline": "#65779d",
+                        "primary-fixed": "#69afff",
+                        "on-tertiary": "#fff2cd",
+                        "secondary": "#864959",
+                        "surface-dim": "#c2d4ff",
+                        "surface-container-highest": "#cfddff",
+                        "on-surface-variant": "#495b80",
+                        "secondary-fixed-dim": "#fcaec0",
+                        "on-tertiary-fixed-variant": "#665500",
+                        "error": "#b31b25",
+                        "error-dim": "#9f0519",
+                        "surface-container": "#e0e8ff",
+                        "surface": "#f5f6ff",
+                        "secondary-container": "#ffc1cf",
+                        "surface-variant": "#cfddff",
+                        "on-secondary-fixed-variant": "#793e4e",
+                        "on-primary-container": "#002d53",
+                        "on-tertiary-container": "#5b4b00",
+                        "tertiary-fixed-dim": "#efc900",
+                        "on-error": "#ffefee",
+                        "on-secondary": "#ffeff1",
+                        "on-primary-fixed": "#001125",
+                        "inverse-on-surface": "#8b9dc6",
+                        "on-surface": "#1b2e51",
+                        "primary-dim": "#00518e",
+                        "inverse-primary": "#69afff",
+                        "on-secondary-container": "#6e3545",
+                        "tertiary": "#6c5a00",
+                        "on-error-container": "#570008",
+                        "on-background": "#1b2e51",
+                        "surface-bright": "#f5f6ff",
+                        "primary-container": "#69afff",
+                        "on-secondary-fixed": "#572332",
+                        "secondary-fixed": "#ffc1cf",
+                        "tertiary-dim": "#5e4e00",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    fontFamily: {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-plus-jakarta-sans { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased overflow-x-hidden">
+<!-- TopNavBar Shell -->
+<header class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-sm shadow-blue-900/5 font-plus-jakarta-sans antialiased">
+<div class="flex justify-between items-center px-6 py-3 w-full max-w-[1600px] mx-auto">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tight text-blue-600 dark:text-blue-400">Gasha-Logistics Pro</span>
+<div class="hidden md:flex items-center bg-slate-100/50 dark:bg-slate-800/50 rounded-full px-4 py-1.5 gap-2 border border-outline-variant/10">
+<span class="material-symbols-outlined text-on-surface-variant text-sm" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-64 placeholder:text-on-surface-variant/60" placeholder="Search warehouses..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="help">help</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-primary overflow-hidden border-2 border-primary-fixed/20">
+<img alt="Admin Profile" class="w-full h-full object-cover" data-alt="Professional user profile avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpLp_52cHbCuf-OKbZoBtrjYmI5XMl-f3LbmsEVwTWNpckBwDpcfwW1rsHp1popc-EeFZaLmXQP2FbbomQjbi7REIej2HUDxtBFiVA_e7mFyQQ2VzLKuW9ws4H-dUeSzrSqc_DGcrIPqOkEP7rXCfsFKP6q2UbTrthB4JudFt3Q55gzhrCnx1s9X87j81JTt5qI0GtJScxsGPeeyLuCXYO4StFyKSv9orfdqeovIYuEl4_hWFnZcwipvGqXwULb_Slb1PXoOWW0vY"/>
+</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar Shell -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-50 dark:bg-slate-950 flex flex-col p-4 gap-2 pt-20 border-r-0 z-40 hidden md:flex">
+<div class="px-4 py-4 mb-2">
+<h2 class="text-lg font-black text-blue-700 dark:text-blue-500 font-plus-jakarta-sans">Logistics Hub</h2>
+<p class="text-xs text-on-surface-variant font-medium opacity-70">Operational Play</p>
+</div>
+<nav class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-blue-50/50 dark:hover:bg-blue-900/20 hover:text-blue-600 rounded-full transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-medium text-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-blue-50/50 dark:hover:bg-blue-900/20 hover:text-blue-600 rounded-full transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-medium text-sm">Inventory</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-blue-50/50 dark:hover:bg-blue-900/20 hover:text-blue-600 rounded-full transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="vending_machine">local_convenience_store</span>
+<span class="font-medium text-sm">Machines</span>
+</a>
+<!-- Active State -->
+<a class="flex items-center gap-3 bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 rounded-full px-4 py-3 shadow-sm shadow-blue-900/5 font-medium text-sm scale-98 transition-transform duration-200 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+<span class="font-medium text-sm">Forecast</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-blue-50/50 dark:hover:bg-blue-900/20 hover:text-blue-600 rounded-full transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-medium text-sm">Settings</span>
+</a>
+</nav>
+<div class="mt-auto pt-4 border-t border-outline-variant/10">
+<button class="w-full flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-error/10 hover:text-error rounded-full transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-medium text-sm">Logout</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-64 pt-24 px-6 md:px-10 pb-12 min-h-screen">
+<!-- Header & Action Row -->
+<header class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+<div>
+<nav class="flex items-center gap-2 text-on-surface-variant text-xs mb-2">
+<span>Analytics</span>
+<span class="material-symbols-outlined text-[10px]" data-icon="chevron_right">chevron_right</span>
+<span>Multi-city</span>
+</nav>
+<h1 class="text-4xl font-extrabold font-headline tracking-tight text-on-surface">Forecast y Bodegas</h1>
+<p class="text-on-surface-variant mt-1 text-sm">AI-driven demand predictive models and cross-city stock status.</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="bg-surface-container-low p-1 rounded-full flex">
+<button class="px-4 py-2 bg-surface-container-lowest text-primary text-xs font-bold rounded-full shadow-sm">30 Days</button>
+<button class="px-4 py-2 text-on-surface-variant text-xs font-medium hover:text-primary">90 Days</button>
+</div>
+<button class="bg-primary text-on-primary flex items-center gap-2 px-6 py-3 rounded-full font-bold text-sm shadow-md shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all">
+<span class="material-symbols-outlined text-lg" data-icon="swap_horiz">swap_horiz</span>
+                    Transfer Stock
+                </button>
+</div>
+</header>
+<!-- Top Section: Predictive Analytics -->
+<section class="mb-10">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Main Chart Card -->
+<div class="lg:col-span-2 bg-surface-container-lowest p-8 rounded-xl relative overflow-hidden group border border-outline-variant/5">
+<div class="flex justify-between items-start mb-8">
+<div>
+<h3 class="font-headline font-bold text-lg">Demand Forecast (Next 30 Days)</h3>
+<p class="text-on-surface-variant text-xs">+12.4% expected growth vs previous period</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="flex items-center gap-1 text-[10px] font-bold text-primary">
+<span class="w-2 h-2 rounded-full bg-primary"></span> Predicted
+                            </span>
+<span class="flex items-center gap-1 text-[10px] font-bold text-on-surface-variant/40">
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span> Historical
+                            </span>
+</div>
+</div>
+<!-- Simplified Visual Graph Placeholder -->
+<div class="h-64 flex items-end justify-between gap-1 mt-4">
+<div class="w-full bg-surface-container-low rounded-t-lg h-[40%] group-hover:h-[45%] transition-all duration-700"></div>
+<div class="w-full bg-surface-container-low rounded-t-lg h-[45%] group-hover:h-[50%] transition-all duration-700"></div>
+<div class="w-full bg-surface-container-low rounded-t-lg h-[55%] group-hover:h-[52%] transition-all duration-700"></div>
+<div class="w-full bg-surface-container-low rounded-t-lg h-[50%] group-hover:h-[58%] transition-all duration-700"></div>
+<div class="w-full bg-surface-container-low rounded-t-lg h-[65%] group-hover:h-[60%] transition-all duration-700"></div>
+<div class="w-full bg-primary/20 rounded-t-lg h-[75%] border-t-2 border-primary relative">
+<div class="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-primary"></div>
+</div>
+<div class="w-full bg-primary/20 rounded-t-lg h-[82%] border-t-2 border-primary relative">
+<div class="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-primary"></div>
+</div>
+<div class="w-full bg-primary/20 rounded-t-lg h-[88%] border-t-2 border-primary relative">
+<div class="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-primary shadow-lg shadow-primary/50"></div>
+<div class="absolute -top-12 left-1/2 -translate-x-1/2 bg-inverse-surface text-white text-[10px] px-2 py-1 rounded-md whitespace-nowrap font-bold">Peak: 14.2k</div>
+</div>
+<div class="w-full bg-primary/10 rounded-t-lg h-[80%] border-t-2 border-primary border-dashed opacity-60"></div>
+<div class="w-full bg-primary/10 rounded-t-lg h-[70%] border-t-2 border-primary border-dashed opacity-60"></div>
+</div>
+<div class="flex justify-between mt-4 px-2">
+<span class="text-[10px] font-bold text-on-surface-variant/40">Week 1</span>
+<span class="text-[10px] font-bold text-on-surface-variant/40">Week 2</span>
+<span class="text-[10px] font-bold text-primary">Today</span>
+<span class="text-[10px] font-bold text-on-surface-variant/40">Week 4</span>
+</div>
+</div>
+<!-- Forecast Summary Sidebar -->
+<div class="flex flex-col gap-4">
+<div class="bg-primary p-6 rounded-xl text-on-primary flex flex-col justify-between h-1/2 relative overflow-hidden group">
+<div class="z-10">
+<p class="text-xs font-medium opacity-80 mb-1">Total Demand Estimate</p>
+<h4 class="text-4xl font-headline font-extrabold tracking-tight">84,200</h4>
+<p class="text-[10px] font-bold bg-white/20 inline-block px-2 py-0.5 rounded-full mt-2">Units / Next 30D</p>
+</div>
+<div class="mt-4 z-10 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="auto_awesome">auto_awesome</span>
+<span class="text-[10px] font-medium">Confidence Score: 94%</span>
+</div>
+<!-- Decorative Abstract Shape -->
+<div class="absolute -right-10 -bottom-10 w-40 h-40 bg-white/10 rounded-full blur-3xl group-hover:bg-white/20 transition-all"></div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl flex flex-col justify-between h-1/2 border border-outline-variant/10">
+<div>
+<p class="text-xs font-medium text-on-surface-variant mb-1">Stock Readiness</p>
+<h4 class="text-3xl font-headline font-extrabold text-on-surface">62.8%</h4>
+</div>
+<div class="w-full h-3 bg-surface-container-highest rounded-full overflow-hidden mt-4">
+<div class="h-full bg-gradient-to-r from-primary to-primary-fixed w-[62.8%] rounded-full"></div>
+</div>
+<p class="text-[10px] mt-2 text-error font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" data-icon="report">report</span>
+                            Critical gap in Guadalajara
+                        </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Middle Section: Multi-city Warehouse Inventory -->
+<section>
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-headline font-bold text-xl flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="location_on">location_on</span>
+                    Multi-city Inventory Status
+                </h3>
+<div class="flex items-center gap-2">
+<button class="bg-surface-container-low text-on-surface-variant px-4 py-2 rounded-full text-xs font-bold hover:bg-surface-container-high flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="filter_list">filter_list</span>
+                        Filter Regions
+                    </button>
+<button class="bg-surface-container-low text-on-surface-variant px-4 py-2 rounded-full text-xs font-bold hover:bg-surface-container-high flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="category">category</span>
+                        Category
+                    </button>
+</div>
+</div>
+<!-- Inventory Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- CDMX Warehouse -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/5 shadow-sm group hover:scale-[1.01] transition-transform duration-300">
+<div class="flex justify-between items-start mb-6">
+<div>
+<span class="text-[10px] font-bold text-primary-fixed-dim bg-primary/10 px-2 py-0.5 rounded uppercase tracking-wider">Metropolitan</span>
+<h4 class="text-xl font-headline font-bold text-on-surface mt-1">CDMX Norte</h4>
+</div>
+<div class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-[10px] font-bold">Stable</div>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-end">
+<span class="text-xs font-medium text-on-surface-variant">Capacity</span>
+<span class="text-sm font-bold">84% Full</span>
+</div>
+<div class="w-full h-2 bg-surface-container-low rounded-full">
+<div class="h-full bg-primary rounded-full w-[84%]"></div>
+</div>
+<div class="grid grid-cols-2 gap-4 pt-4 mt-4 border-t border-outline-variant/10">
+<div>
+<p class="text-[10px] font-bold text-on-surface-variant/60 uppercase">In Stock</p>
+<p class="text-lg font-headline font-bold">12,450</p>
+</div>
+<div>
+<p class="text-[10px] font-bold text-on-surface-variant/60 uppercase">Incoming</p>
+<p class="text-lg font-headline font-bold text-primary">2,800</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 py-3 bg-surface-container-low text-primary text-xs font-bold rounded-lg group-hover:bg-primary group-hover:text-on-primary transition-colors">
+                        View Details
+                    </button>
+</div>
+<!-- Guadalajara Warehouse (Alert State) -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-error/20 shadow-sm group hover:scale-[1.01] transition-transform duration-300 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-2">
+<div class="animate-pulse w-2 h-2 rounded-full bg-error shadow-[0_0_8px_rgba(179,27,37,0.6)]"></div>
+</div>
+<div class="flex justify-between items-start mb-6">
+<div>
+<span class="text-[10px] font-bold text-tertiary bg-tertiary-container/30 px-2 py-0.5 rounded uppercase tracking-wider">Pacific</span>
+<h4 class="text-xl font-headline font-bold text-on-surface mt-1">Guadalajara HUB</h4>
+</div>
+<div class="bg-error-container/20 text-error px-3 py-1 rounded-full text-[10px] font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" data-icon="warning">warning</span>
+                            Low Stock
+                        </div>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-end">
+<span class="text-xs font-medium text-on-surface-variant">Capacity</span>
+<span class="text-sm font-bold">32% Full</span>
+</div>
+<div class="w-full h-2 bg-surface-container-low rounded-full">
+<div class="h-full bg-error rounded-full w-[32%]"></div>
+</div>
+<div class="grid grid-cols-2 gap-4 pt-4 mt-4 border-t border-outline-variant/10">
+<div>
+<p class="text-[10px] font-bold text-on-surface-variant/60 uppercase">In Stock</p>
+<p class="text-lg font-headline font-bold text-error">3,120</p>
+</div>
+<div>
+<p class="text-[10px] font-bold text-on-surface-variant/60 uppercase">Forecast Gap</p>
+<p class="text-lg font-headline font-bold text-on-surface">-4,800</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 py-3 bg-error text-on-primary text-xs font-bold rounded-lg shadow-md shadow-error/10">
+                        Stock replenishment needed
+                    </button>
+</div>
+<!-- Monterrey Warehouse -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/5 shadow-sm group hover:scale-[1.01] transition-transform duration-300">
+<div class="flex justify-between items-start mb-6">
+<div>
+<span class="text-[10px] font-bold text-primary-fixed-dim bg-primary/10 px-2 py-0.5 rounded uppercase tracking-wider">North Border</span>
+<h4 class="text-xl font-headline font-bold text-on-surface mt-1">Monterrey Industrial</h4>
+</div>
+<div class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-[10px] font-bold">Optimal</div>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-end">
+<span class="text-xs font-medium text-on-surface-variant">Capacity</span>
+<span class="text-sm font-bold">58% Full</span>
+</div>
+<div class="w-full h-2 bg-surface-container-low rounded-full">
+<div class="h-full bg-primary rounded-full w-[58%]"></div>
+</div>
+<div class="grid grid-cols-2 gap-4 pt-4 mt-4 border-t border-outline-variant/10">
+<div>
+<p class="text-[10px] font-bold text-on-surface-variant/60 uppercase">In Stock</p>
+<p class="text-lg font-headline font-bold">9,800</p>
+</div>
+<div>
+<p class="text-[10px] font-bold text-on-surface-variant/60 uppercase">Pending</p>
+<p class="text-lg font-headline font-bold">1,150</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 py-3 bg-surface-container-low text-primary text-xs font-bold rounded-lg group-hover:bg-primary group-hover:text-on-primary transition-colors">
+                        View Details
+                    </button>
+</div>
+</div>
+</section>
+<!-- Product Specific Forecast List (Bento-style list) -->
+<section class="mt-10">
+<div class="bg-surface-container-low rounded-xl p-1 overflow-hidden">
+<div class="bg-surface-container-lowest rounded-lg overflow-hidden border border-outline-variant/5">
+<div class="px-6 py-4 border-b border-outline-variant/10 flex items-center justify-between">
+<h4 class="font-headline font-bold text-sm uppercase tracking-wide text-on-surface-variant">Forecast by Product Category</h4>
+<button class="text-primary text-xs font-bold hover:underline">Download CSV</button>
+</div>
+<div class="divide-y divide-outline-variant/5">
+<!-- Item 1 -->
+<div class="flex items-center px-6 py-4 hover:bg-slate-50 transition-colors">
+<div class="w-10 h-10 rounded-lg bg-primary/5 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="sports_esports">sports_esports</span>
+</div>
+<div class="ml-4 flex-1">
+<p class="text-sm font-bold text-on-surface">Console Hardware - Generation X</p>
+<p class="text-[10px] text-on-surface-variant">Tech &amp; Entertainment</p>
+</div>
+<div class="px-8 text-center">
+<p class="text-[10px] font-bold text-on-surface-variant/40 uppercase mb-1">Stock status</p>
+<span class="bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded text-[10px] font-bold">High Demand</span>
+</div>
+<div class="px-8 text-right">
+<p class="text-[10px] font-bold text-on-surface-variant/40 uppercase mb-1">Expected 30D</p>
+<p class="text-sm font-headline font-extrabold">+42%</p>
+</div>
+<button class="p-2 rounded-full hover:bg-slate-100 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center px-6 py-4 hover:bg-slate-50 transition-colors">
+<div class="w-10 h-10 rounded-lg bg-primary/5 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="joystick">joystick</span>
+</div>
+<div class="ml-4 flex-1">
+<p class="text-sm font-bold text-on-surface">Precision Controllers (V2)</p>
+<p class="text-[10px] text-on-surface-variant">Accessories</p>
+</div>
+<div class="px-8 text-center">
+<p class="text-[10px] font-bold text-on-surface-variant/40 uppercase mb-1">Stock status</p>
+<span class="bg-tertiary-container text-on-tertiary-container px-2 py-0.5 rounded text-[10px] font-bold">Supply Chain Risk</span>
+</div>
+<div class="px-8 text-right">
+<p class="text-[10px] font-bold text-on-surface-variant/40 uppercase mb-1">Expected 30D</p>
+<p class="text-sm font-headline font-extrabold">-5%</p>
+</div>
+<button class="p-2 rounded-full hover:bg-slate-100 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Action Button (Only on Home/Dashboard context) -->
+<button class="fixed bottom-8 right-8 w-16 h-16 bg-primary text-on-primary rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50">
+<span class="material-symbols-outlined text-3xl" data-icon="add">add</span>
+</button>
+</body></html>

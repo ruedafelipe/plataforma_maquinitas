@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Maquinitas Admin Dashboard</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "secondary": "#864959",
+              "on-secondary-container": "#6e3545",
+              "surface": "#f5f6ff",
+              "on-surface-variant": "#495b80",
+              "surface-container-highest": "#cfddff",
+              "surface-bright": "#f5f6ff",
+              "on-tertiary": "#fff2cd",
+              "surface-container-low": "#edf0ff",
+              "surface-tint": "#005ea2",
+              "background": "#f5f6ff",
+              "tertiary-fixed": "#ffd709",
+              "secondary-dim": "#783d4d",
+              "on-tertiary-fixed-variant": "#665500",
+              "on-secondary-fixed-variant": "#793e4e",
+              "inverse-on-surface": "#8b9dc6",
+              "tertiary-fixed-dim": "#efc900",
+              "primary-fixed": "#69afff",
+              "inverse-surface": "#000d27",
+              "primary-fixed-dim": "#5aa1f0",
+              "on-primary-container": "#002d53",
+              "secondary-container": "#ffc1cf",
+              "surface-variant": "#cfddff",
+              "on-surface": "#1b2e51",
+              "surface-container-lowest": "#ffffff",
+              "on-primary-fixed-variant": "#003662",
+              "primary-dim": "#00518e",
+              "outline": "#65779d",
+              "on-error": "#ffefee",
+              "tertiary": "#6c5a00",
+              "primary": "#005ea2",
+              "error-dim": "#9f0519",
+              "outline-variant": "#9badd7",
+              "tertiary-dim": "#5e4e00",
+              "tertiary-container": "#ffd709",
+              "on-tertiary-fixed": "#453900",
+              "on-primary": "#edf3ff",
+              "error": "#b31b25",
+              "secondary-fixed-dim": "#fcaec0",
+              "on-secondary": "#ffeff1",
+              "on-tertiary-container": "#5b4b00",
+              "error-container": "#fb5151",
+              "secondary-fixed": "#ffc1cf",
+              "on-background": "#1b2e51",
+              "surface-container": "#e0e8ff",
+              "surface-container-high": "#d8e2ff",
+              "on-error-container": "#570008",
+              "on-secondary-fixed": "#572332",
+              "surface-dim": "#c2d4ff",
+              "on-primary-fixed": "#001125",
+              "inverse-primary": "#69afff",
+              "primary-container": "#69afff"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .font-headline { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex overflow-hidden">
+<!-- Desktop Sidebar Navigation -->
+<aside class="hidden md:flex flex-col w-72 bg-white border-r border-outline-variant/15 z-40">
+<div class="p-8 flex items-center gap-3">
+<img alt="Maquinitas Logo" class="w-8 h-8 rounded-lg" data-alt="Blue and pink geometric brand logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7OjfJgZRAhk2fjA3qm0kc7yhyG6gXL_CPTSp5v0ywH8UoqX9yk-WE2A8im83wSwwAIXvxLwNzK4K2538Zi67aiNcFokrz3b_z2TYo9-1x3AdiIiBesdll4lNNLw9lUEzXOYcphOhFyL4AJChH-BaJEaenB97AP1LJ8YxOuJ1jaetYC7Yj_4MGw0KQsrYrAm8BLUSmfcS2xJFiJlaULwFQ02e86NgACvsldu-nKwcCDfCVezUGyzuH7pIpwJFE6re7_EPhF0auzYQ"/>
+<span class="text-xl font-extrabold text-blue-700 tracking-tight font-headline">Maquinitas</span>
+</div>
+<nav class="flex-1 px-4 space-y-2 mt-4">
+<!-- Active Tab: Dashboard -->
+<a class="flex items-center gap-4 px-6 py-4 bg-blue-100 text-blue-800 rounded-full transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-semibold text-sm uppercase tracking-wider">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-4 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="location_on">location_on</span>
+<span class="font-semibold text-sm uppercase tracking-wider">Locations</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-4 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings_input_component">settings_input_component</span>
+<span class="font-semibold text-sm uppercase tracking-wider">Machines</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-4 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-semibold text-sm uppercase tracking-wider">Inventory</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-4 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="route">route</span>
+<span class="font-semibold text-sm uppercase tracking-wider">Routes</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-4 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+<span class="font-semibold text-sm uppercase tracking-wider">Reports</span>
+</a>
+</nav>
+<div class="p-6 mt-auto">
+<div class="bg-surface-container-low rounded-lg p-4 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</div>
+<div>
+<p class="text-sm font-bold">Alex Rivera</p>
+<p class="text-xs text-on-surface-variant">Fleet Admin</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col h-screen overflow-y-auto">
+<!-- TopAppBar Content -->
+<header class="fixed top-0 right-0 left-0 md:left-72 z-30 flex justify-between items-center px-8 h-20 bg-white/80 backdrop-blur-xl shadow-sm">
+<div class="flex flex-col">
+<h1 class="text-2xl font-extrabold text-on-surface tracking-tight font-headline">Operational Overview</h1>
+<p class="text-sm text-on-surface-variant">Real-time logistics and inventory tracking</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center bg-surface-container-low px-4 py-2 rounded-full border border-outline-variant/10">
+<span class="material-symbols-outlined text-outline text-lg mr-2" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-48 font-medium" placeholder="Search machines..." type="text"/>
+</div>
+<button class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<div class="p-8 mt-20 space-y-8">
+<!-- KPI Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Total Revenue -->
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] group hover:-translate-y-1 transition-transform duration-300">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-primary-container/20 text-primary rounded-lg">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+</div>
+<span class="text-xs font-bold text-green-600 bg-green-100 px-2 py-1 rounded-full">+12.4%</span>
+</div>
+<p class="text-on-surface-variant text-sm font-semibold uppercase tracking-widest">Total Revenue</p>
+<h2 class="text-4xl font-extrabold text-on-surface mt-2 font-headline">$42,910.00</h2>
+<div class="mt-4 h-1 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-3/4 rounded-full"></div>
+</div>
+</div>
+<!-- Active Routes -->
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] group hover:-translate-y-1 transition-transform duration-300">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-secondary-container/20 text-secondary rounded-lg">
+<span class="material-symbols-outlined" data-icon="route">route</span>
+</div>
+<span class="text-xs font-bold text-blue-600 bg-blue-100 px-2 py-1 rounded-full">On Schedule</span>
+</div>
+<p class="text-on-surface-variant text-sm font-semibold uppercase tracking-widest">Active Routes</p>
+<h2 class="text-4xl font-extrabold text-on-surface mt-2 font-headline">18 / 24</h2>
+<div class="mt-4 h-1 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-2/3 rounded-full"></div>
+</div>
+</div>
+<!-- Low Stock Alerts -->
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] group hover:-translate-y-1 transition-transform duration-300">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-tertiary-container/20 text-on-tertiary-fixed-variant rounded-lg">
+<span class="material-symbols-outlined" data-icon="warning" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<span class="text-xs font-bold text-error bg-error/10 px-2 py-1 rounded-full">8 Critical</span>
+</div>
+<p class="text-on-surface-variant text-sm font-semibold uppercase tracking-widest">Low Stock Alerts</p>
+<h2 class="text-4xl font-extrabold text-on-surface mt-2 font-headline">12 Items</h2>
+<div class="mt-4 h-1 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-fixed w-1/4 rounded-full"></div>
+</div>
+</div>
+</section>
+<!-- Main Interactive Section: Map & Analytics -->
+<section class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+<!-- Map Section -->
+<div class="lg:col-span-3 bg-surface-container-low rounded-lg overflow-hidden relative min-h-[500px] shadow-sm">
+<div class="absolute inset-0 bg-slate-200" data-alt="Stylized map showing city layout for logistics tracking" data-location="Mexico City" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBa_DFf00xCdGLh_-IDu70XALfGhaa7KNtzG8TYp3UMZOcJkeMe9zjW61nt4h9F_28AiQKW6cJhF__LHjE-rkmC9MRNBZyUfrSxTF6b9so8DAjHH8xZ1MdaDG8sR1_M9WZwL9FNAUobIwd3L6OkOh5zlCr8iaSm1cwgJjohoeg1HaWGbBlCKdXvhe3h6k8Dr0qZZ3U58QTxzsdAtAWcB8vrMLDQUjCmwWvVQ6orVGpTKe-7RxGLtbObOUUGOw0chOIrLoRQPKuQob8'); background-size: cover; background-position: center;">
+<!-- Custom Map Overlay Markers -->
+<div class="absolute top-1/4 left-1/3 p-2 bg-primary text-white rounded-full shadow-lg animate-pulse">
+<span class="material-symbols-outlined" data-icon="local_shipping">local_shipping</span>
+</div>
+<div class="absolute bottom-1/3 right-1/4 p-2 bg-secondary text-white rounded-full shadow-lg">
+<span class="material-symbols-outlined" data-icon="local_shipping">local_shipping</span>
+</div>
+<div class="absolute top-1/2 right-1/2 p-2 bg-white text-primary rounded-full shadow-lg border-2 border-primary">
+<span class="material-symbols-outlined" data-icon="vending_machine">local_convenience_store</span>
+</div>
+</div>
+<!-- Floating Map Controls -->
+<div class="absolute top-6 left-6 glass-panel p-4 rounded-lg shadow-xl">
+<h3 class="font-bold text-on-surface">Fleet Tracking</h3>
+<p class="text-xs text-on-surface-variant">8 active operators live</p>
+</div>
+<div class="absolute bottom-6 left-6 right-6 glass-panel p-4 rounded-lg flex justify-between items-center">
+<div class="flex gap-2">
+<div class="flex items-center gap-2 bg-white px-3 py-1.5 rounded-full text-xs font-bold border border-outline-variant/10">
+<span class="w-2 h-2 rounded-full bg-green-500"></span>
+                                Driver ID: MX-902
+                            </div>
+<div class="flex items-center gap-2 bg-white px-3 py-1.5 rounded-full text-xs font-bold border border-outline-variant/10">
+<span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                                Route 04: Condesa
+                            </div>
+</div>
+<button class="bg-primary text-white text-xs font-bold px-4 py-2 rounded-full">Focus on Fleet</button>
+</div>
+</div>
+<!-- Collection Trends Chart Placeholder -->
+<div class="lg:col-span-2 flex flex-col gap-6">
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex-1">
+<div class="flex justify-between items-end mb-8">
+<div>
+<h3 class="font-extrabold text-xl text-on-surface font-headline">Weekly Collections</h3>
+<p class="text-sm text-on-surface-variant">Daily performance index</p>
+</div>
+<div class="flex gap-1">
+<button class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high">
+<span class="material-symbols-outlined text-sm" data-icon="calendar_today">calendar_today</span>
+</button>
+</div>
+</div>
+<!-- Stylized Bar Chart -->
+<div class="flex items-end justify-between h-48 gap-2 px-2">
+<div class="flex flex-col items-center gap-2 w-full">
+<div class="w-full bg-surface-container-high rounded-t-full h-24 relative overflow-hidden group">
+<div class="absolute bottom-0 w-full bg-primary-container h-3/4"></div>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Mon</span>
+</div>
+<div class="flex flex-col items-center gap-2 w-full">
+<div class="w-full bg-surface-container-high rounded-t-full h-32 relative overflow-hidden group">
+<div class="absolute bottom-0 w-full bg-primary-container h-1/2"></div>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Tue</span>
+</div>
+<div class="flex flex-col items-center gap-2 w-full">
+<div class="w-full bg-surface-container-high rounded-t-full h-40 relative overflow-hidden group">
+<div class="absolute bottom-0 w-full bg-primary-container h-5/6"></div>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Wed</span>
+</div>
+<div class="flex flex-col items-center gap-2 w-full">
+<div class="w-full bg-surface-container-high rounded-t-full h-28 relative overflow-hidden group">
+<div class="absolute bottom-0 w-full bg-primary-container h-2/3"></div>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Thu</span>
+</div>
+<div class="flex flex-col items-center gap-2 w-full">
+<div class="w-full bg-surface-container-high rounded-t-full h-44 relative overflow-hidden group">
+<div class="absolute bottom-0 w-full bg-primary h-full"></div>
+</div>
+<span class="text-[10px] font-bold text-primary uppercase">Fri</span>
+</div>
+<div class="flex flex-col items-center gap-2 w-full">
+<div class="w-full bg-surface-container-high rounded-t-full h-36 relative overflow-hidden group">
+<div class="absolute bottom-0 w-full bg-primary-container h-1/2"></div>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Sat</span>
+</div>
+</div>
+</div>
+<!-- Operator List -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-bold text-on-surface">Active Operators</h3>
+<a class="text-xs font-bold text-primary" href="#">View All</a>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-3 hover:bg-surface-container-low rounded-lg transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white text-[10px] font-bold">RM</div>
+<div>
+<p class="text-sm font-bold">Roberto Mendoza</p>
+<p class="text-[10px] text-on-surface-variant font-medium">Route A-102</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-xs font-bold text-on-surface">94% Complete</p>
+<p class="text-[10px] text-green-600 font-bold">In Transit</p>
+</div>
+</div>
+<div class="flex items-center justify-between p-3 hover:bg-surface-container-low rounded-lg transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary flex items-center justify-center text-white text-[10px] font-bold">SL</div>
+<div>
+<p class="text-sm font-bold">Sofia Luna</p>
+<p class="text-[10px] text-on-surface-variant font-medium">Route B-405</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-xs font-bold text-on-surface">12% Complete</p>
+<p class="text-[10px] text-blue-600 font-bold">Starting</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Section: Detailed Machine Status -->
+<section class="bg-surface-container-lowest rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] overflow-hidden">
+<div class="p-8 flex justify-between items-center bg-surface-container-low/50">
+<div>
+<h3 class="text-xl font-extrabold text-on-surface font-headline">Machine Inventory Status</h3>
+<p class="text-sm text-on-surface-variant">Across 148 global locations</p>
+</div>
+<button class="bg-white px-6 py-2.5 rounded-full border border-outline-variant text-sm font-bold text-on-surface hover:bg-surface-container-high transition-all">
+                        Generate Audit Report
+                    </button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="border-b border-outline-variant/10 text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">
+<th class="px-8 py-4">Machine ID</th>
+<th class="px-8 py-4">Location</th>
+<th class="px-8 py-4">Stock Level</th>
+<th class="px-8 py-4">Connectivity</th>
+<th class="px-8 py-4">Last Collection</th>
+<th class="px-8 py-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/5">
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-8 py-5">
+<span class="font-bold text-primary">VND-4029-X</span>
+</td>
+<td class="px-8 py-5">
+<p class="text-sm font-bold">Central Terminal</p>
+<p class="text-[10px] text-on-surface-variant">Sector G-14</p>
+</td>
+<td class="px-8 py-5">
+<div class="flex items-center gap-2">
+<div class="w-16 h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-error w-[15%]"></div>
+</div>
+<span class="text-xs font-bold text-error">Low (15%)</span>
+</div>
+</td>
+<td class="px-8 py-5">
+<span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-[10px] font-bold">Active</span>
+</td>
+<td class="px-8 py-5 text-sm font-medium text-on-surface-variant">2h 45m ago</td>
+<td class="px-8 py-5 text-right">
+<button class="text-primary-dim p-2 hover:bg-primary/10 rounded-full">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-8 py-5">
+<span class="font-bold text-primary">VND-8821-B</span>
+</td>
+<td class="px-8 py-5">
+<p class="text-sm font-bold">Polanco Mall</p>
+<p class="text-[10px] text-on-surface-variant">Entrance 2</p>
+</td>
+<td class="px-8 py-5">
+<div class="flex items-center gap-2">
+<div class="w-16 h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[88%]"></div>
+</div>
+<span class="text-xs font-bold text-primary">Full (88%)</span>
+</div>
+</td>
+<td class="px-8 py-5">
+<span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-[10px] font-bold">Active</span>
+</td>
+<td class="px-8 py-5 text-sm font-medium text-on-surface-variant">14h ago</td>
+<td class="px-8 py-5 text-right">
+<button class="text-primary-dim p-2 hover:bg-primary/10 rounded-full">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<!-- Bottom Padding for Footer clarity -->
+<div class="h-20"></div>
+</main>
+<!-- Contextual FAB (Restricted to Dashboard) -->
+<button class="fixed bottom-8 right-8 w-16 h-16 bg-primary text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-200 z-50">
+<span class="material-symbols-outlined scale-125" data-icon="add">add</span>
+</button>
+<!-- Mobile Navigation Shell (Suppressed on MD+) -->
+<footer class="md:hidden fixed bottom-0 w-full z-50 bg-white/90 backdrop-blur-xl border-t border-slate-100 shadow-[0_-8px_30px_rgb(0,0,0,0.04)] flex justify-around items-center h-24 px-4 pb-4">
+<a class="flex flex-col items-center justify-center bg-blue-100 text-blue-800 rounded-full px-5 py-2 scale-105" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-['Inter'] font-semibold text-[10px] uppercase tracking-wider">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 px-4 py-2" href="#">
+<span class="material-symbols-outlined" data-icon="route">route</span>
+<span class="font-['Inter'] font-semibold text-[10px] uppercase tracking-wider">Routes</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 px-4 py-2" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-['Inter'] font-semibold text-[10px] uppercase tracking-wider">Inventory</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 px-4 py-2" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-['Inter'] font-semibold text-[10px] uppercase tracking-wider">Profile</span>
+</a>
+</footer>
+</body></html>

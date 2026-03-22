@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-dim": "#c2d4ff",
+              "primary": "#005ea2",
+              "on-surface-variant": "#495b80",
+              "background": "#f5f6ff",
+              "surface-container-highest": "#cfddff",
+              "secondary-fixed-dim": "#fcaec0",
+              "outline-variant": "#9badd7",
+              "inverse-primary": "#69afff",
+              "on-background": "#1b2e51",
+              "on-primary": "#edf3ff",
+              "on-error-container": "#570008",
+              "secondary-fixed": "#ffc1cf",
+              "primary-dim": "#00518e",
+              "tertiary-dim": "#5e4e00",
+              "surface-container-lowest": "#ffffff",
+              "inverse-on-surface": "#8b9dc6",
+              "surface-bright": "#f5f6ff",
+              "outline": "#65779d",
+              "tertiary-fixed-dim": "#efc900",
+              "surface-container-high": "#d8e2ff",
+              "tertiary-fixed": "#ffd709",
+              "surface-variant": "#cfddff",
+              "on-secondary": "#ffeff1",
+              "secondary-dim": "#783d4d",
+              "on-primary-container": "#002d53",
+              "surface-tint": "#005ea2",
+              "error-container": "#fb5151",
+              "on-tertiary-fixed-variant": "#665500",
+              "on-secondary-fixed": "#572332",
+              "on-error": "#ffefee",
+              "surface-container-low": "#edf0ff",
+              "error-dim": "#9f0519",
+              "surface": "#f5f6ff",
+              "secondary": "#864959",
+              "on-tertiary": "#fff2cd",
+              "secondary-container": "#ffc1cf",
+              "tertiary": "#6c5a00",
+              "on-primary-fixed": "#001125",
+              "on-tertiary-fixed": "#453900",
+              "surface-container": "#e0e8ff",
+              "primary-fixed": "#69afff",
+              "tertiary-container": "#ffd709",
+              "primary-fixed-dim": "#5aa1f0",
+              "inverse-surface": "#000d27",
+              "on-tertiary-container": "#5b4b00",
+              "on-surface": "#1b2e51",
+              "on-secondary-container": "#6e3545",
+              "on-secondary-fixed-variant": "#793e4e",
+              "primary-container": "#69afff",
+              "error": "#b31b25",
+              "on-primary-fixed-variant": "#003662"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bg-mesh-gradient {
+            background: radial-gradient(at 0% 0%, #69afff 0px, transparent 50%),
+                        radial-gradient(at 100% 100%, #ffc1cf 0px, transparent 50%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body antialiased min-h-screen flex flex-col overflow-x-hidden">
+<!-- Top Navigation Suppressed for focused Success screen as per "Relevance Check" Rule -->
+<main class="flex-grow flex flex-col items-center justify-center px-6 py-12 relative">
+<!-- Abstract Background Decorative Elements -->
+<div class="absolute inset-0 bg-mesh-gradient opacity-10 pointer-events-none"></div>
+<!-- Success Content Canvas -->
+<div class="w-full max-w-lg flex flex-col items-center text-center space-y-8 z-10">
+<!-- Trophy Visual Hero -->
+<div class="relative group">
+<div class="absolute -inset-4 bg-gradient-to-br from-primary-container to-secondary-container rounded-full blur-3xl opacity-30 group-hover:opacity-50 transition-opacity"></div>
+<div class="relative bg-surface-container-lowest rounded-xl p-8 shadow-2xl shadow-on-surface/5 transform scale-110">
+<span class="material-symbols-outlined text-[120px] bg-clip-text text-transparent bg-gradient-to-br from-primary to-secondary leading-none" style="font-variation-settings: 'FILL' 1;">
+                        military_tech
+                    </span>
+</div>
+</div>
+<!-- Header Text -->
+<div class="space-y-2">
+<h1 class="font-headline font-extrabold text-4xl tracking-tight text-on-background">¡Gran trabajo!</h1>
+<p class="text-on-surface-variant font-medium text-lg">Máquina 04 abastecida</p>
+</div>
+<!-- Bento Grid Stats Summary -->
+<div class="grid grid-cols-2 gap-4 w-full">
+<!-- Tokens Card -->
+<div class="bg-surface-container-low rounded-lg p-6 flex flex-col items-center space-y-2 border border-outline-variant/10">
+<div class="flex items-center justify-center w-12 h-12 rounded-full bg-tertiary-container/30 text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">generating_tokens</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline font-bold text-2xl text-on-surface">+142</span>
+<span class="text-xs font-label uppercase tracking-widest text-on-surface-variant">Tokens</span>
+</div>
+</div>
+<!-- Pelotas Card -->
+<div class="bg-surface-container-low rounded-lg p-6 flex flex-col items-center space-y-2 border border-outline-variant/10">
+<div class="flex items-center justify-center w-12 h-12 rounded-full bg-secondary-container/30 text-on-secondary-fixed-variant">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">sports_baseball</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline font-bold text-2xl text-on-surface">+25</span>
+<span class="text-xs font-label uppercase tracking-widest text-on-surface-variant">Pelotas</span>
+</div>
+</div>
+</div>
+<!-- Progress/XP Section -->
+<div class="w-full bg-surface-container-lowest rounded-lg p-6 space-y-4 shadow-sm border border-outline-variant/10">
+<div class="flex justify-between items-end">
+<div class="text-left">
+<p class="text-xs font-label uppercase tracking-widest text-on-surface-variant">Progreso de Nivel</p>
+<p class="font-headline font-bold text-lg text-primary">Nivel 24 <span class="text-on-surface-variant font-medium text-sm ml-1">→ 25</span></p>
+</div>
+<div class="bg-primary-container/20 text-on-primary-container px-3 py-1 rounded-full text-xs font-bold">
+                        +50 XP
+                    </div>
+</div>
+<div class="h-4 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<!-- Progress Fill with Gradient -->
+<div class="h-full bg-gradient-to-r from-primary to-inverse-primary rounded-full w-[75%] relative">
+<div class="absolute inset-0 bg-white/20 animate-pulse"></div>
+</div>
+</div>
+<p class="text-xs text-on-surface-variant text-right font-medium">2,400 / 3,000 XP</p>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col w-full space-y-3 pt-4">
+<button class="w-full bg-gradient-to-br from-primary to-primary-container text-white font-headline font-bold py-5 rounded-full shadow-lg shadow-primary/20 active:scale-95 transition-all duration-200 flex items-center justify-center space-x-2">
+<span>Siguiente Máquina</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<button class="w-full bg-surface-container-low text-on-surface-variant font-headline font-semibold py-4 rounded-full hover:bg-surface-container-high active:scale-95 transition-all duration-200">
+                    Ver mi Rango
+                </button>
+</div>
+</div>
+</main>
+<!-- Navigation Shell Suppressed for Success screen as per "Automatic Suppression" Rule (Success/Confirmation) -->
+</body></html>

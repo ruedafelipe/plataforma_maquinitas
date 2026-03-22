@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gestión de Usuarios y Permisos - Maquinitas</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#005ea2",
+              "surface-container-low": "#edf0ff",
+              "surface-container-lowest": "#ffffff",
+              "on-background": "#1b2e51",
+              "error": "#b31b25",
+              "inverse-on-surface": "#8b9dc6",
+              "secondary-fixed-dim": "#fcaec0",
+              "tertiary-dim": "#5e4e00",
+              "on-tertiary-fixed-variant": "#665500",
+              "surface-tint": "#005ea2",
+              "background": "#f5f6ff",
+              "surface": "#f5f6ff",
+              "surface-bright": "#f5f6ff",
+              "primary-fixed": "#69afff",
+              "on-primary-fixed-variant": "#003662",
+              "error-container": "#fb5151",
+              "on-tertiary-fixed": "#453900",
+              "inverse-primary": "#69afff",
+              "outline-variant": "#9badd7",
+              "primary-container": "#69afff",
+              "on-error": "#ffefee",
+              "secondary-container": "#ffc1cf",
+              "on-secondary-fixed": "#572332",
+              "on-tertiary-container": "#5b4b00",
+              "secondary-dim": "#783d4d",
+              "primary-dim": "#00518e",
+              "on-secondary-fixed-variant": "#793e4e",
+              "error-dim": "#9f0519",
+              "tertiary-fixed-dim": "#efc900",
+              "on-error-container": "#570008",
+              "on-surface": "#1b2e51",
+              "on-primary-container": "#002d53",
+              "on-primary": "#edf3ff",
+              "on-secondary-container": "#6e3545",
+              "secondary-fixed": "#ffc1cf",
+              "tertiary": "#6c5a00",
+              "on-surface-variant": "#495b80",
+              "surface-dim": "#c2d4ff",
+              "tertiary-fixed": "#ffd709",
+              "on-secondary": "#ffeff1",
+              "outline": "#65779d",
+              "surface-variant": "#cfddff",
+              "surface-container-highest": "#cfddff",
+              "tertiary-container": "#ffd709",
+              "on-primary-fixed": "#001125",
+              "primary-fixed-dim": "#5aa1f0",
+              "surface-container": "#e0e8ff",
+              "inverse-surface": "#000d27",
+              "surface-container-high": "#d8e2ff",
+              "secondary": "#864959",
+              "on-tertiary": "#fff2cd"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .headline { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex">
+<!-- SideNavBar (Predicted Component) -->
+<aside class="h-screen w-64 fixed left-0 top-0 border-r-0 bg-slate-50 dark:bg-slate-950 flex flex-col py-6 space-y-2 z-50">
+<div class="px-6 mb-8 flex items-center space-x-3">
+<img class="w-10 h-10 rounded-lg" data-alt="Maquinitas Logistics Platform Corporate Logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATBnsSJERxGKuv1wzslxhVCmstyr_0i2CO8e9KPvG4ZbE16TcaH-vKek4C7swEhJa6Q62usL6e3ziWtgEhKN--D7H04QD7WDWPcZqNBFmurREog7U4R1ZCalx2ostsCHhAaL2y47mNSFkTzIqqCt61xiRiLar_TTehdwRHo9LktTDAKuP_iyi43B3NkftZnmEvylPPx9UjGG_pax8vgP4tGu2HhFDykzvTjECdl_q085MQEauESOMa4XFqsF75t-_4O3xyzIgO7Gw"/>
+<div>
+<h1 class="text-lg font-black text-blue-900 dark:text-blue-50 tracking-tight">Admin Panel</h1>
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Management</p>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<!-- Tab: Usuarios (Active) -->
+<a class="flex items-center px-4 py-3 rounded-xl text-blue-700 dark:text-blue-300 border-r-4 border-blue-600 dark:border-blue-400 bg-blue-50 dark:bg-blue-900/20 font-['Plus_Jakarta_Sans'] text-sm font-semibold transition-all hover:translate-x-1 duration-300" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="group">group</span>
+                Usuarios
+            </a>
+<!-- Tab: Roles -->
+<a class="flex items-center px-4 py-3 rounded-xl text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 font-['Plus_Jakarta_Sans'] text-sm font-semibold hover:bg-blue-50/50 dark:hover:bg-blue-900/10 transition-all hover:translate-x-1 duration-300" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="verified_user">verified_user</span>
+                Roles
+            </a>
+<!-- Tab: Seguridad -->
+<a class="flex items-center px-4 py-3 rounded-xl text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 font-['Plus_Jakarta_Sans'] text-sm font-semibold hover:bg-blue-50/50 dark:hover:bg-blue-900/10 transition-all hover:translate-x-1 duration-300" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="security">security</span>
+                Seguridad
+            </a>
+<!-- Tab: Logs -->
+<a class="flex items-center px-4 py-3 rounded-xl text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 font-['Plus_Jakarta_Sans'] text-sm font-semibold hover:bg-blue-50/50 dark:hover:bg-blue-900/10 transition-all hover:translate-x-1 duration-300" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="history">history</span>
+                Logs de Actividad
+            </a>
+</nav>
+<div class="px-6 pt-6 mt-auto">
+<div class="p-4 rounded-2xl bg-surface-container-high/50 flex items-center space-x-3">
+<img class="w-10 h-10 rounded-full border-2 border-white shadow-sm" data-alt="Administrative user profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEz71ouAgaxSw6X9gyQdWeYpKle_dqQ-dliMZFY9IRHIS5BCmTKWB3er9JKJVNW-R1E88UPdpcFGaKU-TbGWL6BegHflQerNrCOva9pgq97JO-gE_5WEtW2hQVNO_W_TiMn461UAqyPuR9UZeRzi4xD843LziREajzk2AmTlBfViLTlusl6A5OcXTJEGbZfqTKfsVvzpDZCqLQfpSkcKAhesS8YMFi2aAQnDM0BkSRIrsUBu-pXxUolr1XAD0oSVtoF6ZSv7Y4iCs"/>
+<div class="overflow-hidden">
+<p class="text-xs font-bold truncate">Admin Principal</p>
+<p class="text-[10px] text-on-surface-variant truncate">root@maquinitas.io</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-64 p-10 max-w-[1600px]">
+<!-- Top Navigation / Header -->
+<header class="flex justify-between items-end mb-12">
+<div>
+<h2 class="text-4xl font-extrabold text-on-background tracking-tight mb-2">Usuarios y Permisos</h2>
+<p class="text-on-surface-variant font-medium">Control de acceso y roles para el personal operativo y administrativo</p>
+</div>
+<button class="bg-primary text-on-primary px-8 py-4 rounded-full font-bold flex items-center space-x-2 shadow-lg shadow-primary/20 active:scale-95 transition-all hover:bg-primary-dim">
+<span class="material-symbols-outlined" data-icon="person_add">person_add</span>
+<span>Add User</span>
+</button>
+</header>
+<!-- KPI Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest p-6 rounded-xl flex items-center justify-between border-none transition-transform hover:-translate-y-1 duration-300 group">
+<div>
+<p class="text-on-surface-variant text-sm font-semibold mb-1">Total Usuarios</p>
+<p class="text-3xl font-extrabold font-headline">124</p>
+</div>
+<div class="w-14 h-14 rounded-full bg-primary-container/20 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+<span class="material-symbols-outlined text-3xl" data-icon="groups">groups</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest p-6 rounded-xl flex items-center justify-between border-none transition-transform hover:-translate-y-1 duration-300 group">
+<div>
+<p class="text-on-surface-variant text-sm font-semibold mb-1">Operadores Activos</p>
+<p class="text-3xl font-extrabold font-headline">86</p>
+</div>
+<div class="w-14 h-14 rounded-full bg-secondary-container/20 flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-white transition-colors duration-300">
+<span class="material-symbols-outlined text-3xl" data-icon="engineering">engineering</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest p-6 rounded-xl flex items-center justify-between border-none transition-transform hover:-translate-y-1 duration-300 group">
+<div>
+<p class="text-on-surface-variant text-sm font-semibold mb-1">Administradores</p>
+<p class="text-3xl font-extrabold font-headline">12</p>
+</div>
+<div class="w-14 h-14 rounded-full bg-primary-container/20 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+<span class="material-symbols-outlined text-3xl" data-icon="admin_panel_settings">admin_panel_settings</span>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-lowest p-6 rounded-xl flex items-center justify-between border-none transition-transform hover:-translate-y-1 duration-300 group">
+<div>
+<p class="text-on-surface-variant text-sm font-semibold mb-1">Solicitudes Pendientes</p>
+<p class="text-3xl font-extrabold font-headline">5</p>
+</div>
+<div class="w-14 h-14 rounded-full bg-tertiary-container/20 flex items-center justify-center text-on-tertiary-fixed-variant group-hover:bg-tertiary-container group-hover:text-on-tertiary-fixed-variant transition-colors duration-300">
+<span class="material-symbols-outlined text-3xl" data-icon="pending_actions">pending_actions</span>
+</div>
+</div>
+</div>
+<!-- Main Table Container -->
+<div class="bg-surface-container-lowest rounded-lg overflow-hidden border-none shadow-sm">
+<div class="p-6 border-b border-surface-container-low flex justify-between items-center">
+<div class="relative w-96">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full py-3 pl-12 pr-6 text-sm focus:ring-2 focus:ring-primary/20 font-medium" placeholder="Buscar por nombre, email o rol..." type="text"/>
+</div>
+<div class="flex space-x-3">
+<button class="flex items-center space-x-2 px-4 py-2 rounded-xl text-on-surface-variant font-semibold hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="filter_list">filter_list</span>
+<span>Filtros</span>
+</button>
+<button class="flex items-center space-x-2 px-4 py-2 rounded-xl text-on-surface-variant font-semibold hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="download">download</span>
+<span>Exportar</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-low/50 text-on-surface-variant text-[11px] uppercase tracking-wider font-bold">
+<th class="px-8 py-4">Usuario</th>
+<th class="px-8 py-4">Rol</th>
+<th class="px-8 py-4">Estado</th>
+<th class="px-8 py-4">Último Acceso</th>
+<th class="px-8 py-4 text-right">Acciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-low">
+<!-- Row 1: Admin -->
+<tr class="hover:bg-surface-container-low/30 transition-colors group">
+<td class="px-8 py-6">
+<div class="flex items-center space-x-4">
+<img class="w-11 h-11 rounded-full border-2 border-white group-hover:scale-110 transition-transform" data-alt="Portrait of lead administrator" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3gPJWu5D2vaW-jlLloRPPXdmcJ7jem90JIEg9cb5lp-Gtvd5gYF1OjgZIbnmz7-u5f8EHCDhoQYbai4noqx9X9WAdwfaCmwOXAjipkVflZ-nq_3GFwjZb2IUNG_VcwxzGWMwxmOdof-NldVZSZKX-Dxe45gBVycbhAi8V2plCarr675ZeqNlcYHwSYLBqIvymPXV7DouhvL08Iord4rbkncpz6rgxsKYK94t_xgh1tD-k084iinwP2DsPZbawFcoThna8UTBbcFU"/>
+<div>
+<p class="font-bold text-on-surface">Admin Principal</p>
+<p class="text-xs text-on-surface-variant">root@maquinitas.io</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="px-4 py-1.5 rounded-full bg-primary-container text-on-primary-fixed-variant text-xs font-bold uppercase tracking-tight">Super Admin</span>
+</td>
+<td class="px-8 py-6">
+<div class="flex items-center space-x-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-fixed"></span>
+<span class="text-sm font-semibold text-on-surface">Activo</span>
+</div>
+</td>
+<td class="px-8 py-6 text-sm text-on-surface-variant font-medium">Hace 2 minutos</td>
+<td class="px-8 py-6 text-right">
+<div class="flex items-center justify-end space-x-2">
+<button class="p-2 rounded-lg hover:bg-surface-container-high text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+<button class="p-2 rounded-lg hover:bg-error/10 text-error transition-colors">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Alex Maverick -->
+<tr class="hover:bg-surface-container-low/30 transition-colors group">
+<td class="px-8 py-6">
+<div class="flex items-center space-x-4">
+<img class="w-11 h-11 rounded-full border-2 border-white group-hover:scale-110 transition-transform" data-alt="Portrait of Alex Maverick, field operator" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0MAZnD2pcyK35EeZzkms6VWJrBzQ8Pu4HPfdNZze8YtjVObRgaF1YTmfo3BRp-LZWvU0cvEh3rt10AMdSxzHrz--f_HX-GTYQy8i1TB-hTFJiTuigkDFungG83JFC4wgD_NMqp4TB03ewkC5cPXDDJWO2rm7_UYu-Gq8D4J60GIXC_xasHAK5Zh8yqHQ7pr3GTi0ou7CpvonXLrBk02PLY6MEclCaJRBVb0pO6JW145ftpmjzaYwx0Mreb52QCRAd2J6LWupsKXI"/>
+<div>
+<p class="font-bold text-on-surface">Alex Maverick</p>
+<p class="text-xs text-on-surface-variant">amaverick@field.maquinitas.io</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="px-4 py-1.5 rounded-full bg-secondary-container text-on-secondary-fixed-variant text-xs font-bold uppercase tracking-tight">Operador de Campo</span>
+</td>
+<td class="px-8 py-6">
+<div class="flex items-center space-x-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-fixed"></span>
+<span class="text-sm font-semibold text-on-surface">Activo</span>
+</div>
+</td>
+<td class="px-8 py-6 text-sm text-on-surface-variant font-medium">Hoy, 09:45 AM</td>
+<td class="px-8 py-6 text-right">
+<div class="flex items-center justify-end space-x-2">
+<button class="p-2 rounded-lg hover:bg-surface-container-high text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+<button class="p-2 rounded-lg hover:bg-error/10 text-error transition-colors">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Almacén -->
+<tr class="hover:bg-surface-container-low/30 transition-colors group">
+<td class="px-8 py-6">
+<div class="flex items-center space-x-4">
+<img class="w-11 h-11 rounded-full border-2 border-white group-hover:scale-110 transition-transform" data-alt="Portrait of Warehouse manager" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYquhCgHoZ72jENtGHaXG_-bDIiaNUSDhi08EonFgwG2bDqk_L2kTDQ_B2uEpmAKCBP-nna47_GoaAS_nMSebGLNzNth_5wBtPpgZFlVh7d3ZjsIlAYbjWuppUHRXX3QQ7IkDHxRxVHRt-ae1L-ykmCRV2Mq66Qa8ZtOm_lMm_dwRbR-GW5iQN-FTKjREhpBGXeD2x2u2IUkXUIMXZrjUcFUb8noio2hpuHjUXgGXUplWNLbBvR-uw5xNtEnNK5DfgYbrqR9mnQWM"/>
+<div>
+<p class="font-bold text-on-surface">Encargado de Almacén</p>
+<p class="text-xs text-on-surface-variant">logistica@maquinitas.io</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="px-4 py-1.5 rounded-full bg-surface-variant text-on-surface text-xs font-bold uppercase tracking-tight">Logística</span>
+</td>
+<td class="px-8 py-6">
+<div class="flex items-center space-x-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-fixed"></span>
+<span class="text-sm font-semibold text-on-surface">Activo</span>
+</div>
+</td>
+<td class="px-8 py-6 text-sm text-on-surface-variant font-medium">Ayer, 18:20 PM</td>
+<td class="px-8 py-6 text-right">
+<div class="flex items-center justify-end space-x-2">
+<button class="p-2 rounded-lg hover:bg-surface-container-high text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+<button class="p-2 rounded-lg hover:bg-error/10 text-error transition-colors">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Producción -->
+<tr class="hover:bg-surface-container-low/30 transition-colors group">
+<td class="px-8 py-6">
+<div class="flex items-center space-x-4">
+<img class="w-11 h-11 rounded-full border-2 border-white group-hover:scale-110 transition-transform" data-alt="Portrait of Production Lead" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDv39mHFVrQGUGHT7mKhXiP6ljBo5zIEdSkmGOXfXOhtqUEETHREHeK_mhlcTW1lToT1Qp-yrjMEfyGOXGEXylRSwxVDrPupa-pgywdHLqKy8KWvmttlBLZq39WzvypTEq_GhOe5II2XqQZbgO9OOveuarpqzl_d7rYjFD5u--kZMG1t2KtFMP_yQgX1Hl5JsQU9wHUqstSZL8h_Xkn9cufkFRUycskMgPkQsEpTxH9_j1LFCpv2KAAz3hewIk5pJnVcmnOxOb9Y9o"/>
+<div>
+<p class="font-bold text-on-surface">Producción Lead</p>
+<p class="text-xs text-on-surface-variant">lead.prod@maquinitas.io</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="px-4 py-1.5 rounded-full bg-tertiary-container text-on-tertiary-fixed-variant text-xs font-bold uppercase tracking-tight">Producción</span>
+</td>
+<td class="px-8 py-6">
+<div class="flex items-center space-x-2">
+<span class="w-2.5 h-2.5 rounded-full bg-outline-variant"></span>
+<span class="text-sm font-semibold text-on-surface-variant italic">Inactivo</span>
+</div>
+</td>
+<td class="px-8 py-6 text-sm text-on-surface-variant font-medium">Hace 3 días</td>
+<td class="px-8 py-6 text-right">
+<div class="flex items-center justify-end space-x-2">
+<button class="p-2 rounded-lg hover:bg-surface-container-high text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+<button class="p-2 rounded-lg hover:bg-error/10 text-error transition-colors">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-8 py-6 border-t border-surface-container-low flex items-center justify-between">
+<p class="text-sm text-on-surface-variant font-medium">Mostrando <span class="font-bold text-on-surface">4</span> de <span class="font-bold text-on-surface">124</span> usuarios</p>
+<div class="flex space-x-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-xl bg-surface-container-high/50 text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-xl bg-primary text-on-primary font-bold">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-surface-container-high text-on-surface font-semibold">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-surface-container-high text-on-surface font-semibold">3</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-xl bg-surface-container-high/50 text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Role Permissions Preview Bento Section -->
+<div class="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-2 bg-primary p-10 rounded-xl text-on-primary relative overflow-hidden shadow-2xl shadow-primary/30">
+<div class="relative z-10">
+<h3 class="text-3xl font-extrabold font-headline mb-4">Métricas de Seguridad</h3>
+<p class="text-on-primary/80 mb-8 max-w-md">Resumen de la salud de seguridad de la plataforma Maquinitas en las últimas 24 horas.</p>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="bg-white/10 backdrop-blur-md p-4 rounded-xl border border-white/10">
+<p class="text-[10px] uppercase font-bold tracking-widest opacity-60 mb-1">Intentos Fallidos</p>
+<p class="text-2xl font-black">12</p>
+</div>
+<div class="bg-white/10 backdrop-blur-md p-4 rounded-xl border border-white/10">
+<p class="text-[10px] uppercase font-bold tracking-widest opacity-60 mb-1">Pass Reset</p>
+<p class="text-2xl font-black">3</p>
+</div>
+<div class="bg-white/10 backdrop-blur-md p-4 rounded-xl border border-white/10">
+<p class="text-[10px] uppercase font-bold tracking-widest opacity-60 mb-1">New Roles</p>
+<p class="text-2xl font-black">0</p>
+</div>
+<div class="bg-white/10 backdrop-blur-md p-4 rounded-xl border border-white/10">
+<p class="text-[10px] uppercase font-bold tracking-widest opacity-60 mb-1">2FA Active</p>
+<p class="text-2xl font-black">98%</p>
+</div>
+</div>
+</div>
+<!-- Abstract Decorative Pattern -->
+<div class="absolute -right-20 -bottom-20 w-80 h-80 bg-white/10 rounded-full blur-3xl"></div>
+<div class="absolute -right-40 -top-40 w-80 h-80 bg-primary-fixed/20 rounded-full blur-3xl"></div>
+</div>
+<div class="bg-surface-container-high p-10 rounded-xl">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-xl font-extrabold font-headline">Roles Rápidos</h3>
+<button class="text-primary font-bold text-sm">Ver todos</button>
+</div>
+<ul class="space-y-4">
+<li class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-xl shadow-sm">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-primary" data-icon="shield">shield</span>
+<span class="font-bold">Super Admin</span>
+</div>
+<span class="text-xs font-bold text-on-surface-variant">12</span>
+</li>
+<li class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-xl shadow-sm">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-secondary" data-icon="person">person</span>
+<span class="font-bold">Staff</span>
+</div>
+<span class="text-xs font-bold text-on-surface-variant">45</span>
+</li>
+<li class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-xl shadow-sm">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-tertiary" data-icon="precision_manufacturing">precision_manufacturing</span>
+<span class="font-bold">Operator</span>
+</div>
+<span class="text-xs font-bold text-on-surface-variant">67</span>
+</li>
+</ul>
+</div>
+</div>
+</main>
+</body></html>

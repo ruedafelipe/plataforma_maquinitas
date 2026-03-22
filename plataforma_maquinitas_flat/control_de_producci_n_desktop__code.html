@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-high": "#d8e2ff",
+              "tertiary-fixed-dim": "#efc900",
+              "surface-container-lowest": "#ffffff",
+              "inverse-primary": "#69afff",
+              "on-surface-variant": "#495b80",
+              "surface-container": "#e0e8ff",
+              "on-surface": "#1b2e51",
+              "inverse-on-surface": "#8b9dc6",
+              "tertiary": "#6c5a00",
+              "surface-variant": "#cfddff",
+              "secondary-fixed": "#ffc1cf",
+              "on-primary-fixed": "#001125",
+              "on-secondary": "#ffeff1",
+              "on-tertiary": "#fff2cd",
+              "primary-dim": "#00518e",
+              "on-background": "#1b2e51",
+              "primary-fixed": "#69afff",
+              "surface": "#f5f6ff",
+              "outline-variant": "#9badd7",
+              "outline": "#65779d",
+              "on-tertiary-fixed-variant": "#665500",
+              "secondary-container": "#ffc1cf",
+              "tertiary-dim": "#5e4e00",
+              "surface-tint": "#005ea2",
+              "surface-bright": "#f5f6ff",
+              "secondary": "#864959",
+              "on-error": "#ffefee",
+              "on-tertiary-fixed": "#453900",
+              "on-primary-container": "#002d53",
+              "on-secondary-fixed-variant": "#793e4e",
+              "on-secondary-fixed": "#572332",
+              "primary-fixed-dim": "#5aa1f0",
+              "error": "#b31b25",
+              "secondary-dim": "#783d4d",
+              "on-primary-fixed-variant": "#003662",
+              "on-primary": "#edf3ff",
+              "surface-container-highest": "#cfddff",
+              "tertiary-container": "#ffd709",
+              "background": "#f5f6ff",
+              "surface-dim": "#c2d4ff",
+              "primary-container": "#69afff",
+              "on-secondary-container": "#6e3545",
+              "on-error-container": "#570008",
+              "error-dim": "#9f0519",
+              "secondary-fixed-dim": "#fcaec0",
+              "inverse-surface": "#000d27",
+              "primary": "#005ea2",
+              "surface-container-low": "#edf0ff",
+              "tertiary-fixed": "#ffd709",
+              "on-tertiary-container": "#5b4b00",
+              "error-container": "#fb5151"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .font-headline { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-surface flex min-h-screen">
+<!-- Sidebar Navigation (SideNavBar) -->
+<aside class="h-screen w-72 sticky left-0 top-0 rounded-r-xl overflow-hidden bg-slate-50 dark:bg-slate-950 flex flex-col py-8 space-y-2 border-r border-slate-200 dark:border-slate-800">
+<div class="px-8 mb-8">
+<div class="flex items-center gap-3">
+<img alt="Maquinitas Logo" class="w-10 h-10 object-contain" data-alt="Maquinitas corporate logo icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDksvWZ-atoDnKNZ_jXRCs1a1lr6gRYN4Mhdu0Et47u7XySlC5NIBiLbZtKfxxj2nsuwP9C87aKhPPmWS6WP4ay_X-VKdFDgdIpGrGCqZD1tLbulDQMS6WzHB6o_Hv0OBcrU7oGmdj_4dd8h5W7XGxpAeDicGY3EN-R8cnwg0otHaMCaJqDI1cPNMGgN7YDd-OZQ83iGPIseoagb-EKGdYFn_xpKJUp0EbT_UiYIWYKlUCKOSAGMdqJTHdmYc9Gf4RhD0p4bRQdw6A"/>
+<div>
+<h1 class="text-xl font-extrabold text-blue-700 dark:text-blue-500 tracking-tighter">Maquinitas</h1>
+<p class="text-xs font-medium text-on-surface-variant uppercase tracking-widest">Logistics Ops</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<div class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 mx-2 hover:translate-x-1 transition-transform hover:bg-blue-50/50 dark:hover:bg-blue-900/20 rounded-2xl">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-medium">Dashboard</span>
+</div>
+<div class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 mx-2 hover:translate-x-1 transition-transform hover:bg-blue-50/50 dark:hover:bg-blue-900/20 rounded-2xl">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-medium">Inventory</span>
+</div>
+<div class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 mx-2 hover:translate-x-1 transition-transform hover:bg-blue-50/50 dark:hover:bg-blue-900/20 rounded-2xl">
+<span class="material-symbols-outlined">route</span>
+<span class="font-medium">Routing</span>
+</div>
+<div class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 mx-2 hover:translate-x-1 transition-transform hover:bg-blue-50/50 dark:hover:bg-blue-900/20 rounded-2xl">
+<span class="material-symbols-outlined">local_convenience_store</span>
+<span class="font-medium">Machines</span>
+</div>
+<div class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 mx-2 hover:translate-x-1 transition-transform hover:bg-blue-50/50 dark:hover:bg-blue-900/20 rounded-2xl">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-medium">Recipes</span>
+</div>
+<div class="flex items-center gap-3 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-2xl px-4 py-3 mx-2 scale-[0.98] transition-all duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">factory</span>
+<span class="font-bold">Production</span>
+</div>
+<div class="flex items-center gap-3 text-slate-500 dark:text-slate-400 px-4 py-3 mx-2 hover:translate-x-1 transition-transform hover:bg-blue-50/50 dark:hover:bg-blue-900/20 rounded-2xl">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-medium">Analytics</span>
+</div>
+</nav>
+<div class="mt-auto px-4 space-y-4">
+<button class="w-full bg-primary text-on-primary py-4 rounded-2xl font-bold flex items-center justify-center gap-2 shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all">
+<span class="material-symbols-outlined">add_circle</span>
+<span>New Dispatch</span>
+</button>
+<div class="pt-4 border-t border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-3 text-slate-500 px-4 py-2 hover:text-primary transition-colors cursor-pointer">
+<span class="material-symbols-outlined">help</span>
+<span class="text-sm font-medium">Support</span>
+</div>
+<div class="flex items-center gap-3 text-error px-4 py-2 hover:opacity-80 transition-opacity cursor-pointer">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-sm font-medium">Logout</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col h-screen overflow-y-auto">
+<!-- TopAppBar -->
+<header class="w-full sticky top-0 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-sm dark:shadow-none h-20 flex justify-between items-center px-10">
+<div class="flex items-center gap-4">
+<div class="bg-surface-container-low p-2 rounded-lg">
+<span class="material-symbols-outlined text-primary">factory</span>
+</div>
+<div>
+<h2 class="text-xl font-black text-on-surface tracking-tight">Production Control</h2>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex bg-surface-container-low rounded-full px-4 py-2 items-center gap-3 w-64">
+<span class="material-symbols-outlined text-on-surface-variant text-sm">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-full placeholder:text-on-surface-variant/60" placeholder="Search orders..." type="text"/>
+</div>
+<div class="flex items-center gap-3">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="h-10 w-10 rounded-full bg-primary-container overflow-hidden border-2 border-white dark:border-slate-800 shadow-sm">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="User profile avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXeqzIPCKIf-fplhpQAyT-7TGOP4XO2OkkXfgP_q1XUP1UUZ55hKcI7KC-e_zcTWp4BGLpmOuYt5SZu-wLjwf_FknHvE11kX4LZKCndIYdSLhwsNV9qEBT_nWwRFg7JEv0IPJo894ZtFDlnA4y21dy89_Ba6utxI4U6Eqng1uOMWjByE2l_Hm5StYt4wXv9yUy6dqSUvUYedY5MiWP76eYjpCxBHI3wHZZ5qmuygldyYCuwDoLkpYcDVolJEMcGYD7qdzzJxC75Qg"/>
+</div>
+</div>
+</div>
+</header>
+<div class="p-10 space-y-10 max-w-[1600px] mx-auto w-full">
+<!-- Page Header -->
+<section class="flex flex-col md:flex-row justify-between items-end gap-6">
+<div class="space-y-2">
+<h1 class="text-4xl font-black text-on-surface tracking-tighter">Ordenes de Producción</h1>
+<p class="text-lg text-on-surface-variant font-medium">Gestiona el ensamblado de kits para las rutas activas</p>
+</div>
+<div class="flex gap-4">
+<button class="bg-surface-container-highest text-on-primary-container px-6 py-3 rounded-xl font-bold flex items-center gap-2 hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">print</span>
+<span>Print Labels</span>
+</button>
+<button class="bg-gradient-to-br from-primary to-primary-container text-on-primary px-8 py-3 rounded-xl font-bold flex items-center gap-2 shadow-xl shadow-primary/30 hover:scale-[1.03] transition-transform active:scale-95">
+<span class="material-symbols-outlined">play_arrow</span>
+<span>Start Assembly</span>
+</button>
+</div>
+</section>
+<!-- KPIs Section (Bento Grid Style) -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface-container-low p-8 rounded-xl flex flex-col justify-between h-48 group hover:bg-white transition-all duration-300">
+<div class="flex justify-between items-start">
+<div class="bg-tertiary-container p-3 rounded-2xl text-on-tertiary-container">
+<span class="material-symbols-outlined">pending_actions</span>
+</div>
+<span class="text-on-surface-variant text-sm font-bold uppercase tracking-wider">Kits Pendientes</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-5xl font-black text-on-surface">24</span>
+<span class="text-tertiary font-bold">+3 hoy</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-8 rounded-xl flex flex-col justify-between h-48 border-2 border-transparent hover:border-primary-container/30 hover:bg-white transition-all duration-300">
+<div class="flex justify-between items-start">
+<div class="bg-primary-container p-3 rounded-2xl text-on-primary-container">
+<span class="material-symbols-outlined">conveyor_belt</span>
+</div>
+<span class="text-on-surface-variant text-sm font-bold uppercase tracking-wider">Kits en Proceso</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-5xl font-black text-on-surface">12</span>
+<span class="text-primary font-bold">Active now</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-8 rounded-xl flex flex-col justify-between h-48 hover:bg-white transition-all duration-300">
+<div class="flex justify-between items-start">
+<div class="bg-secondary-container p-3 rounded-2xl text-on-secondary-container">
+<span class="material-symbols-outlined">task_alt</span>
+</div>
+<span class="text-on-surface-variant text-sm font-bold uppercase tracking-wider">Kits Listos</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-5xl font-black text-on-surface">148</span>
+<span class="text-secondary font-bold">98% efficiency</span>
+</div>
+</div>
+</section>
+<!-- Main Content Area: Production Orders -->
+<section class="space-y-6">
+<div class="flex items-center justify-between px-2">
+<h3 class="text-xl font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">list_alt</span>
+                        Active Production Orders
+                    </h3>
+<div class="flex items-center gap-2 text-sm font-medium text-on-surface-variant">
+<span>Sort by:</span>
+<button class="bg-surface-container rounded-full px-3 py-1 flex items-center gap-1 hover:text-on-surface">
+                            Priority <span class="material-symbols-outlined text-xs">keyboard_arrow_down</span>
+</button>
+</div>
+</div>
+<!-- Production Cards (Replacing Standard Table) -->
+<div class="grid grid-cols-1 gap-4">
+<!-- Order Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 flex flex-col md:flex-row items-center gap-8 shadow-sm hover:shadow-md transition-shadow group">
+<div class="flex flex-col items-center md:items-start min-w-[140px]">
+<span class="text-xs font-bold text-on-surface-variant uppercase tracking-tighter mb-1">Order Number</span>
+<span class="text-lg font-black text-primary">#PRD-102</span>
+</div>
+<div class="flex flex-col flex-1 min-w-[200px]">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-on-surface-variant text-sm">location_on</span>
+<span class="font-bold text-lg">Route San Angel</span>
+</div>
+<span class="text-sm text-on-surface-variant font-medium">12 Kits to assemble</span>
+</div>
+<div class="flex-1 w-full max-w-xs px-4">
+<div class="flex justify-between mb-2">
+<span class="text-xs font-bold text-on-surface-variant">Production Progress</span>
+<span class="text-xs font-black text-primary">65%</span>
+</div>
+<div class="h-3 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-inverse-primary rounded-full w-[65%]"></div>
+</div>
+</div>
+<div class="flex items-center gap-4 min-w-[160px]">
+<div class="flex -space-x-2">
+<img class="h-8 w-8 rounded-full border-2 border-white ring-2 ring-primary-container/20" data-alt="Operator 1 avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuYMxXP1VH4B9zhIt81lrhuU_rgJO1UlCrm37iuOvOxqc1leY7IuletDVM-ER2Wbva0SKSQmVRYFIetk3BuJr65-aBNYFq6_dWyV4HyKBKyy5DNLtokQ8bqf7uxELILzJ450U2_W8lvGNZfVWLfI7i2SKewy0OFtFw1h3pNnqc0ecyZrVEBShNTtdLzzXSpNippY3CGBiZROW8QEhtqi0ubEZ-e0HGdR48e6NBL1jSH1Sqw1p2o_rCT4BmOq5nn-XQb4jyZ7Agx6A"/>
+<img class="h-8 w-8 rounded-full border-2 border-white" data-alt="Operator 2 avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXhPBSCosG_rUHCj98HX5Kcmb5g2mzz1wbn9E18BiXSmfPMK4rac0DOH0656W7wbJGidqV6pJiH_AVP7j-GbfLsdLe3t3R2TrNgVpraysGrpb5G8P4-E9pMOf-aeWEn4dn6tLPmDqsCPVX3g8INt63uGAIvN7PyiX6Oe6twy6BTMYaAk-sngKw9YtoXarSi2EOk9jAmIzuZ65vuI26ZtOSV0HBB5KzpgN6dg9FuY4lSFN8vGnRna7_nPNJuBG0Bpqkaolx8CHUVA8"/>
+</div>
+<div class="bg-primary-container px-3 py-1 rounded-full text-on-primary-fixed-variant text-xs font-bold uppercase">
+                                In Progress
+                            </div>
+</div>
+<button class="p-3 bg-surface-container text-on-surface-variant rounded-full hover:bg-primary hover:text-on-primary transition-all">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<!-- Order Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 flex flex-col md:flex-row items-center gap-8 shadow-sm hover:shadow-md transition-shadow group">
+<div class="flex flex-col items-center md:items-start min-w-[140px]">
+<span class="text-xs font-bold text-on-surface-variant uppercase tracking-tighter mb-1">Order Number</span>
+<span class="text-lg font-black text-primary">#PRD-103</span>
+</div>
+<div class="flex flex-col flex-1 min-w-[200px]">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-on-surface-variant text-sm">location_on</span>
+<span class="font-bold text-lg">Route Mall Santa Fe</span>
+</div>
+<span class="text-sm text-on-surface-variant font-medium">6 Kits to assemble</span>
+</div>
+<div class="flex-1 w-full max-w-xs px-4">
+<div class="flex justify-between mb-2">
+<span class="text-xs font-bold text-on-surface-variant">Production Progress</span>
+<span class="text-xs font-black text-secondary">100%</span>
+</div>
+<div class="h-3 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-secondary to-secondary-fixed rounded-full w-full"></div>
+</div>
+</div>
+<div class="flex items-center gap-4 min-w-[160px]">
+<div class="flex -space-x-2">
+<img class="h-8 w-8 rounded-full border-2 border-white ring-2 ring-secondary-container/20" data-alt="Operator 3 avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvBlllo0pqnRjBgmA1kyBZkUIZ3EATs4fZMnXiskad7WA5SnmaryvwHFTPQYIcUoDmduVAbsy7p4cP-jZAq6L-0H1OBPeb3WQ6ayAvbPnhGPVKoeMW8Sqwg7VPrPuf4j8mJvYfcAf7yFZflkC_JmmKTnBhjPkIuqPQcVqD2TsbQb3j-wpWN3lRxyXtS45chqz9ETtgwWGUS3jA5MEOGtXUPmQgkuNcB95s2Ha429i-t05QscK3E93KvmJGr6GF2qeDQzuHOSEUI5g"/>
+</div>
+<div class="bg-secondary-container px-3 py-1 rounded-full text-on-secondary-fixed-variant text-xs font-bold uppercase">
+                                Ready for Dispatch
+                            </div>
+</div>
+<button class="p-3 bg-surface-container text-on-surface-variant rounded-full hover:bg-primary hover:text-on-primary transition-all">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Tactical Insights / Asymmetric Cards -->
+<section class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+<div class="lg:col-span-3 bg-white p-8 rounded-xl shadow-sm space-y-6">
+<h3 class="text-lg font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">precision_manufacturing</span>
+                        Operator Load Assignment
+                    </h3>
+<div class="space-y-4">
+<div class="flex items-center gap-4 bg-surface-container-low p-4 rounded-xl">
+<img class="w-12 h-12 rounded-full" data-alt="Operator Carlos Profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBf7Z5d5WEPGnhuS8VJTAtnd__JSAkM1GPRsSHdMMcsQZpnQ0WxqMsQ8xRqpwtML_9kaLbMOR6XooJJvFPKeZvfGoZ5rwXGc95HKNjvyu4b1YeXAjFN3wtFNDWX7JiRHWEiNkAWfMDjwsH6hDu0ruM-SOsRjW_XSNYzGyzyy83vGDhOkqciLTOQzLKpqM31ut6YcYeh5Te_rGqT79xe_qZM8AjooVGVx5XBvJKtI7jYcLWs0N3nxH7LQOTHTxxibU7H53XHrBSe-kM"/>
+<div class="flex-1">
+<p class="font-bold text-on-surface">Carlos Mendoza</p>
+<p class="text-xs text-on-surface-variant">Line A • Lead Operator</p>
+</div>
+<div class="text-right">
+<p class="text-sm font-black text-primary">8 Units</p>
+<p class="text-[10px] uppercase font-bold text-on-surface-variant">Active Load</p>
+</div>
+</div>
+<div class="flex items-center gap-4 bg-surface-container-low p-4 rounded-xl">
+<img class="w-12 h-12 rounded-full" data-alt="Operator Ana Profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJ74RWo5-qg725t5vQWe8VMrJn-8IEvEikzIjApkddk9U6DNiksDw5GGX73Aqg5g_tSt1hiE6fLNhCWhLli8Y_ovzjFMpH_qcbjnljQeU8t2Mndq4wL2hyAo9Q0pJWYfoCAmq8PCXw62Qyy06_fgQ1qFRJxF4ZVWC8QcRDWKIbneoUDjeNgu9U6mctQ6LlaqsT6UFiYRUjbi6-Fr33LOY5IxLZ_LQVJgveFsEwfgmHwzMbhLbllEtI75y_tgi_VxxCoggIoXRk-xM"/>
+<div class="flex-1">
+<p class="font-bold text-on-surface">Ana Rivera</p>
+<p class="text-xs text-on-surface-variant">Line B • Assembly Support</p>
+</div>
+<div class="text-right">
+<p class="text-sm font-black text-primary">4 Units</p>
+<p class="text-[10px] uppercase font-bold text-on-surface-variant">Active Load</p>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:col-span-2 bg-inverse-surface text-inverse-on-surface p-8 rounded-xl flex flex-col justify-center items-center text-center relative overflow-hidden group">
+<!-- Glassmorphism card overlay -->
+<div class="absolute inset-0 bg-primary/20 backdrop-blur-3xl transition-opacity group-hover:opacity-40"></div>
+<div class="relative z-10 space-y-4">
+<div class="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mx-auto border border-white/20">
+<span class="material-symbols-outlined text-white text-3xl">bolt</span>
+</div>
+<h4 class="text-2xl font-black text-white">Efficiency Peak</h4>
+<p class="text-white/70 font-medium">Production is running 12% faster than last Monday.</p>
+<button class="bg-white text-inverse-surface px-6 py-2 rounded-full font-bold text-sm hover:scale-105 transition-transform">
+                            View Report
+                        </button>
+</div>
+</div>
+</section>
+</div>
+</main>
+</body></html>

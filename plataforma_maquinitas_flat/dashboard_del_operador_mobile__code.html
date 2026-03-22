@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "secondary": "#864959",
+              "on-secondary-container": "#6e3545",
+              "surface": "#f5f6ff",
+              "on-surface-variant": "#495b80",
+              "surface-container-highest": "#cfddff",
+              "surface-bright": "#f5f6ff",
+              "on-tertiary": "#fff2cd",
+              "surface-container-low": "#edf0ff",
+              "surface-tint": "#005ea2",
+              "background": "#f5f6ff",
+              "tertiary-fixed": "#ffd709",
+              "secondary-dim": "#783d4d",
+              "on-tertiary-fixed-variant": "#665500",
+              "on-secondary-fixed-variant": "#793e4e",
+              "inverse-on-surface": "#8b9dc6",
+              "tertiary-fixed-dim": "#efc900",
+              "primary-fixed": "#69afff",
+              "inverse-surface": "#000d27",
+              "primary-fixed-dim": "#5aa1f0",
+              "on-primary-container": "#002d53",
+              "secondary-container": "#ffc1cf",
+              "surface-variant": "#cfddff",
+              "on-surface": "#1b2e51",
+              "surface-container-lowest": "#ffffff",
+              "on-primary-fixed-variant": "#003662",
+              "primary-dim": "#00518e",
+              "outline": "#65779d",
+              "on-error": "#ffefee",
+              "tertiary": "#6c5a00",
+              "primary": "#005ea2",
+              "error-dim": "#9f0519",
+              "outline-variant": "#9badd7",
+              "tertiary-dim": "#5e4e00",
+              "tertiary-container": "#ffd709",
+              "on-tertiary-fixed": "#453900",
+              "on-primary": "#edf3ff",
+              "error": "#b31b25",
+              "secondary-fixed-dim": "#fcaec0",
+              "on-secondary": "#ffeff1",
+              "on-tertiary-container": "#5b4b00",
+              "error-container": "#fb5151",
+              "secondary-fixed": "#ffc1cf",
+              "on-background": "#1b2e51",
+              "surface-container": "#e0e8ff",
+              "surface-container-high": "#d8e2ff",
+              "on-error-container": "#570008",
+              "on-secondary-fixed": "#572332",
+              "surface-dim": "#c2d4ff",
+              "on-primary-fixed": "#001125",
+              "inverse-primary": "#69afff",
+              "primary-container": "#69afff"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      body {
+        font-family: 'Inter', sans-serif;
+        -webkit-tap-highlight-color: transparent;
+      }
+      h1, h2, h3, .font-headline {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center px-6 h-16 w-full">
+<div class="flex items-center gap-3">
+<button class="text-blue-700 dark:text-blue-400 active:scale-95 duration-200 transition-colors p-2 rounded-full hover:bg-slate-50">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<span class="text-xl font-extrabold text-blue-700 dark:text-blue-400 font-['Plus_Jakarta_Sans'] tracking-tight">Maquinitas</span>
+</div>
+<button class="text-slate-500 dark:text-slate-400 active:scale-95 duration-200 transition-colors p-1 rounded-full hover:bg-slate-50">
+<span class="material-symbols-outlined text-3xl" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+<div class="bg-slate-100 dark:bg-slate-800 h-[1px] w-full"></div>
+</header>
+<main class="pt-20 px-6 space-y-6">
+<!-- Hero Section: Greeting & Main CTA -->
+<section class="space-y-4 pt-4">
+<div class="flex items-center justify-between">
+<div>
+<h1 class="text-3xl font-extrabold tracking-tight text-on-surface">¡Hola, Juan!</h1>
+<p class="text-on-surface-variant font-medium">Listo para la jornada de hoy.</p>
+</div>
+<div class="w-14 h-14 rounded-full bg-secondary-container flex items-center justify-center overflow-hidden border-2 border-white shadow-sm">
+<img alt="Juan's Profile" class="w-full h-full object-cover" data-alt="Close up portrait of a smiling man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuANMrfM27kgN44rxqOVtlwvl_L97zjrJU--3lUgOxOg4WctxvZovQIbXOVtcyZelLiPjno-sA8qObUp4KmT63GbZ9zEgEYCUEtG5Ahoam8lIPxsPOiz5az-KxiyaG7QmeUxUMEPoBheDVzFcogvdYHc1e3RF-xwMecVbi0tDeidIaKrjTRN3spHOvF-rjyp2Pu1hpUet2EkrqJxZ6pDtHRxSjR5nCz2mUdtLIkQDFowrOOKSMWCjIYdiSgnKf5I4Azx--aGH5skSbU"/>
+</div>
+</div>
+<!-- Main Route Action Card -->
+<div class="bg-gradient-to-br from-primary to-primary-container p-8 rounded-xl shadow-xl text-on-primary flex flex-col items-center text-center space-y-6 active:scale-[0.98] transition-transform">
+<div class="space-y-2">
+<p class="text-sm font-bold uppercase tracking-widest opacity-90">Ruta Actual</p>
+<h2 class="text-2xl font-extrabold">San Angel - 12 máquinas</h2>
+</div>
+<!-- Progress Circle Concept (Simplified for mobile utility) -->
+<div class="relative flex items-center justify-center">
+<svg class="w-32 h-32 transform -rotate-90">
+<circle class="opacity-20" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-width="8"></circle>
+<circle cx="64" cy="64" fill="transparent" r="58" stroke="white" stroke-dasharray="364.4" stroke-dashoffset="364.4" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-3xl font-black">0/12</span>
+<span class="text-[10px] font-bold uppercase opacity-80">Completado</span>
+</div>
+</div>
+<button class="w-full bg-white text-primary font-bold py-5 rounded-full shadow-lg text-lg flex items-center justify-center gap-2 active:scale-95 transition-all">
+<span class="material-symbols-outlined font-bold" data-icon="play_arrow">play_arrow</span>
+                    Iniciar Ruta de Hoy
+                </button>
+</div>
+</section>
+<!-- Quick Stats Grid (Bento Style) -->
+<section class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-lowest p-6 rounded-lg flex flex-col justify-between h-40 shadow-sm border border-outline-variant/15">
+<div class="w-10 h-10 rounded-full bg-tertiary-container flex items-center justify-center text-on-tertiary-fixed">
+<span class="material-symbols-outlined" data-icon="toll">toll</span>
+</div>
+<div>
+<p class="text-3xl font-black text-on-surface">0</p>
+<p class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider">Tokens Hoy</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-lg flex flex-col justify-between h-40 shadow-sm border border-outline-variant/15">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-fixed">
+<span class="material-symbols-outlined" data-icon="precision_manufacturing">precision_manufacturing</span>
+</div>
+<div>
+<p class="text-3xl font-black text-on-surface">12</p>
+<p class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider">Pendientes</p>
+</div>
+</div>
+</section>
+<!-- Location Preview Section -->
+<section class="space-y-4">
+<div class="flex justify-between items-end">
+<h3 class="text-xl font-bold text-on-surface">Próxima Parada</h3>
+<span class="text-primary font-bold text-sm">Ver mapa</span>
+</div>
+<div class="relative h-48 rounded-lg overflow-hidden bg-surface-container-high group">
+<img alt="Map Preview" class="w-full h-full object-cover opacity-80 group-active:scale-105 transition-transform duration-500" data-alt="Abstract street map of a city neighborhood" data-location="Mexico City" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYsTLU_GE29QplFJb4B4wV0_LbEuDXYuTTQEpEfD3AOTHLfxThRNkCt2IxWk3M2t4hlUzmF2mW1hfPikBrE7ZRsYr5oV7sgDV7jUp4mQEh5TqytkPvUVo7GGWmhXBjbs-sBRRER8nZT7h_lDPzrdqw-BnssOAMZpP91b7ztzRwGs5MzxNoloQBvyBVdcTPIPOxGz7viKhcYv4X4cQ_gk0zv1lR3gO3m7yI-UbiabypvFiMEBKDDyYUoy-trCcQQoI9DLVG0QZA9Yk"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/60 to-transparent"></div>
+<div class="absolute bottom-4 left-4 text-white">
+<p class="font-bold text-lg">Centro Comercial San Angel</p>
+<p class="text-xs opacity-90 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="location_on">location_on</span>
+                        Av. Revolución 1267, CDMX
+                    </p>
+</div>
+<div class="absolute top-4 right-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full shadow-sm">
+<span class="text-xs font-bold text-primary">A 1.2 km</span>
+</div>
+</div>
+</section>
+<!-- Recent Activity / Task List -->
+<section class="space-y-4 pb-10">
+<h3 class="text-xl font-bold text-on-surface">Inventario Crítico</h3>
+<div class="space-y-3">
+<div class="bg-surface-container-low p-4 rounded-lg flex items-center justify-between active:scale-[0.99] transition-transform">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-primary" data-icon="toys">toys</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">Peluches Garra</p>
+<p class="text-xs text-on-surface-variant">Quedan 5 unidades</p>
+</div>
+</div>
+<span class="bg-tertiary-container text-on-tertiary-fixed-variant text-[10px] font-black px-2 py-1 rounded-full uppercase">Bajo Stock</span>
+</div>
+<div class="bg-surface-container-low p-4 rounded-lg flex items-center justify-between active:scale-[0.99] transition-transform">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-secondary" data-icon="confirmation_number">confirmation_number</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">Rollos de Tickets</p>
+<p class="text-xs text-on-surface-variant">Quedan 2 unidades</p>
+</div>
+</div>
+<span class="bg-secondary-container text-on-secondary-fixed-variant text-[10px] font-black px-2 py-1 rounded-full uppercase">Urgente</span>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-[3rem] bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl shadow-[0_-8px_30px_rgb(0,0,0,0.04)] border-t border-slate-100 dark:border-slate-800">
+<div class="flex justify-around items-center h-24 px-4 pb-4">
+<!-- Active State: Dashboard (Home) -->
+<a class="flex flex-col items-center justify-center bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-200 rounded-full px-5 py-2 scale-105 transition-transform duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-['Inter'] font-semibold text-[10px] uppercase tracking-wider mt-1">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-2 hover:text-blue-600 dark:hover:text-blue-300 transition-transform duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="route">route</span>
+<span class="font-['Inter'] font-semibold text-[10px] uppercase tracking-wider mt-1">Routes</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-2 hover:text-blue-600 dark:hover:text-blue-300 transition-transform duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-['Inter'] font-semibold text-[10px] uppercase tracking-wider mt-1">Inventory</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-2 hover:text-blue-600 dark:hover:text-blue-300 transition-transform duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-['Inter'] font-semibold text-[10px] uppercase tracking-wider mt-1">Profile</span>
+</a>
+</div>
+</nav>
+<!-- Floating Branding Accent (Optional visual soul) -->
+<div class="fixed top-24 -right-12 w-48 h-48 bg-secondary-container/20 blur-[80px] -z-10 rounded-full"></div>
+<div class="fixed bottom-32 -left-12 w-64 h-64 bg-primary-container/20 blur-[100px] -z-10 rounded-full"></div>
+</body></html>

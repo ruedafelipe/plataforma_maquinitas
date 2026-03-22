@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Maquinitas - Servicing Flow</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "secondary": "#864959",
+              "on-secondary-container": "#6e3545",
+              "surface": "#f5f6ff",
+              "on-surface-variant": "#495b80",
+              "surface-container-highest": "#cfddff",
+              "surface-bright": "#f5f6ff",
+              "on-tertiary": "#fff2cd",
+              "surface-container-low": "#edf0ff",
+              "surface-tint": "#005ea2",
+              "background": "#f5f6ff",
+              "tertiary-fixed": "#ffd709",
+              "secondary-dim": "#783d4d",
+              "on-tertiary-fixed-variant": "#665500",
+              "on-secondary-fixed-variant": "#793e4e",
+              "inverse-on-surface": "#8b9dc6",
+              "tertiary-fixed-dim": "#efc900",
+              "primary-fixed": "#69afff",
+              "inverse-surface": "#000d27",
+              "primary-fixed-dim": "#5aa1f0",
+              "on-primary-container": "#002d53",
+              "secondary-container": "#ffc1cf",
+              "surface-variant": "#cfddff",
+              "on-surface": "#1b2e51",
+              "surface-container-lowest": "#ffffff",
+              "on-primary-fixed-variant": "#003662",
+              "primary-dim": "#00518e",
+              "outline": "#65779d",
+              "on-error": "#ffefee",
+              "tertiary": "#6c5a00",
+              "primary": "#005ea2",
+              "error-dim": "#9f0519",
+              "outline-variant": "#9badd7",
+              "tertiary-dim": "#5e4e00",
+              "tertiary-container": "#ffd709",
+              "on-tertiary-fixed": "#453900",
+              "on-primary": "#edf3ff",
+              "error": "#b31b25",
+              "secondary-fixed-dim": "#fcaec0",
+              "on-secondary": "#ffeff1",
+              "on-tertiary-container": "#5b4b00",
+              "error-container": "#fb5151",
+              "secondary-fixed": "#ffc1cf",
+              "on-background": "#1b2e51",
+              "surface-container": "#e0e8ff",
+              "surface-container-high": "#d8e2ff",
+              "on-error-container": "#570008",
+              "on-secondary-fixed": "#572332",
+              "surface-dim": "#c2d4ff",
+              "on-primary-fixed": "#001125",
+              "inverse-primary": "#69afff",
+              "primary-container": "#69afff"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(12px);
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-sm dark:shadow-none h-16 flex justify-between items-center px-6">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-blue-700 dark:text-blue-400 active:scale-95 duration-200">menu</span>
+<h1 class="font-['Plus_Jakarta_Sans'] font-bold text-lg tracking-tight text-blue-700 dark:text-blue-400">Maquinitas</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-blue-700 dark:text-blue-400 active:scale-95 duration-200">account_circle</span>
+</div>
+</header>
+<main class="flex-grow pt-24 pb-32 px-6 max-w-md mx-auto w-full">
+<!-- Progress Bar Section -->
+<div class="mb-10">
+<div class="flex justify-between items-end mb-3">
+<span class="text-on-surface-variant font-label text-xs uppercase tracking-widest font-bold">Paso 2 de 4</span>
+<span class="text-primary font-headline text-sm font-extrabold">50% Completado</span>
+</div>
+<div class="h-3 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full w-1/2 bg-gradient-to-r from-primary to-primary-container rounded-full"></div>
+</div>
+</div>
+<!-- Feedback Header -->
+<div class="mb-8 text-center">
+<div class="inline-flex items-center justify-center p-3 bg-secondary-container text-on-secondary-container rounded-full mb-4">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">stars</span>
+</div>
+<h2 class="font-headline text-2xl font-extrabold tracking-tight mb-2">¡Vas por buen camino!</h2>
+<p class="text-on-surface-variant text-sm">Registra la recaudación y el inventario de la máquina.</p>
+</div>
+<!-- Bento Grid Inputs -->
+<div class="space-y-6">
+<!-- Tokens Input Card -->
+<div class="bg-surface-container-lowest rounded-lg p-6 shadow-[0_-8px_30px_rgb(0,0,0,0.04)] border border-white/20">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">toll</span>
+</div>
+<label class="font-headline font-bold text-lg text-on-surface">Tokens Recaudados</label>
+</div>
+<div class="flex items-center justify-between gap-4">
+<button class="w-16 h-16 rounded-full bg-surface-container-low flex items-center justify-center text-primary active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-3xl">remove</span>
+</button>
+<div class="flex-grow text-center">
+<span class="font-headline text-4xl font-extrabold text-on-surface">142</span>
+<p class="text-[10px] uppercase font-bold text-on-surface-variant mt-1 tracking-widest">Unidades</p>
+</div>
+<button class="w-16 h-16 rounded-full bg-primary flex items-center justify-center text-on-primary active:scale-90 transition-transform shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+</div>
+</div>
+<!-- Balls Input Card -->
+<div class="bg-surface-container-lowest rounded-lg p-6 shadow-[0_-8px_30px_rgb(0,0,0,0.04)] border border-white/20">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 rounded-full bg-tertiary-container/20 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">sports_baseball</span>
+</div>
+<label class="font-headline font-bold text-lg text-on-surface">Pelotas Recargadas</label>
+</div>
+<div class="flex items-center justify-between gap-4">
+<button class="w-16 h-16 rounded-full bg-surface-container-low flex items-center justify-center text-primary active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-3xl">remove</span>
+</button>
+<div class="flex-grow text-center">
+<span class="font-headline text-4xl font-extrabold text-on-surface">25</span>
+<p class="text-[10px] uppercase font-bold text-on-surface-variant mt-1 tracking-widest">Nuevas</p>
+</div>
+<button class="w-16 h-16 rounded-full bg-primary flex items-center justify-center text-on-primary active:scale-90 transition-transform shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+</div>
+</div>
+<!-- Quick Photo Attachment (Bento Minor) -->
+<div class="bg-surface-container-low rounded-lg p-5 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">photo_camera</span>
+<span class="text-sm font-semibold text-on-surface">Evidencia de contador</span>
+</div>
+<button class="bg-surface-container-lowest text-primary px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider shadow-sm">
+                    Adjuntar
+                </button>
+</div>
+</div>
+</main>
+<!-- Navigation Actions (Floating Bottom) -->
+<div class="fixed bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background via-background to-transparent pointer-events-none">
+<div class="max-w-md mx-auto flex gap-4 pointer-events-auto">
+<button class="flex-1 bg-surface-container-lowest text-on-surface font-headline font-bold py-5 rounded-lg active:scale-95 transition-transform shadow-sm flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">arrow_back_ios</span>
+                Anterior
+            </button>
+<button class="flex-[2] bg-gradient-to-br from-primary to-primary-dim text-on-primary font-headline font-extrabold py-5 rounded-lg active:scale-95 transition-transform shadow-xl shadow-primary/30 flex items-center justify-center gap-2">
+                Siguiente
+                <span class="material-symbols-outlined">arrow_forward_ios</span>
+</button>
+</div>
+</div>
+<!-- Hidden standard Nav for hierarchy check (Suppressed per task context of transactional flow) -->
+<!-- BottomNavBar would normally go here but is suppressed to focus on task -->
+</body></html>
